@@ -160,6 +160,39 @@ function isSameOrigin(request) {
   }
 }
 
+async function verifySupabaseAccount(request, payload, fetchImpl, supabaseUrl, supabasePublishableKey, supabaseLiveEnabled) {
+  if (supabaseLiveEnabled !== true && supabaseLiveEnabled !== 'true') {
+    return { userId: '', role: 'test', studentId: '' };
+  }
+  const authorization = request.headers.authorization;
+  const token = typeof authorization === 'string' && authorization.startsWith('Bearer ') ? authorization.slice(7).trim() : '';
+  if (!token || !supabaseUrl || !supabasePublishableKey) {
+    const error = new Error('Sign in to use the AI coach.'); error.status = 401; throw error;
+  }
+  const headers = { apikey: supabasePublishableKey, authorization: `Bearer ${token}` };
+  const authResponse = await fetchImpl(`${supabaseUrl}/auth/v1/user`, { headers, signal: AbortSignal.timeout(10_000) });
+  if (!authResponse.ok) { const error = new Error('Your account session could not be verified.'); error.status = 401; throw error; }
+  const authUser = await authResponse.json();
+  if (!authUser?.id) { const error = new Error('Your account session could not be verified.'); error.status = 401; throw error; }
+  const profileResponse = await fetchImpl(`${supabaseUrl}/rest/v1/mentorize_profiles?id=eq.${encodeURIComponent(authUser.id)}&select=id,role,status`, { headers, signal: AbortSignal.timeout(10_000) });
+  if (!profileResponse.ok) { const error = new Error('Your account profile could not be verified.'); error.status = 403; throw error; }
+  const profiles = await profileResponse.json();
+  const profile = Array.isArray(profiles) ? profiles[0] : null;
+  if (!profile || profile.status !== 'active' || !['student', 'mentor', 'admin'].includes(profile.role)) {
+    const error = new Error('Account access is not active.'); error.status = 403; throw error;
+  }
+  let studentId = typeof payload?.studentId === 'string' ? payload.studentId : '';
+  if (profile.role === 'student') studentId = authUser.id;
+  if (profile.role === 'mentor' && studentId) {
+    const assignmentResponse = await fetchImpl(`${supabaseUrl}/rest/v1/mentorize_assignments?student_id=eq.${encodeURIComponent(studentId)}&mentor_id=eq.${encodeURIComponent(authUser.id)}&active=eq.true&select=student_id`, { headers, signal: AbortSignal.timeout(10_000) });
+    if (!assignmentResponse.ok) { const error = new Error('Student access could not be verified.'); error.status = 403; throw error; }
+    const assignments = await assignmentResponse.json();
+    if (!Array.isArray(assignments) || assignments.length === 0) { const error = new Error('This student is not assigned to your mentor account.'); error.status = 403; throw error; }
+  }
+  if (profile.role === 'admin') studentId = '';
+  return { userId: authUser.id, role: profile.role, studentId };
+}
+
 function isRateLimited(request, requestTimes) {
   const now = Date.now();
   const client = request.socket.remoteAddress || "local";
@@ -339,9 +372,10 @@ export function createServer({
       let payload;
       try {
         payload = await readJson(request);
+        await verifySupabaseAccount(request, payload, fetchImpl, supabaseUrl, supabasePublishableKey, supabaseLiveEnabled);
       } catch (error) {
         request.resume();
-        sendJson(response, error.status || 400, { error: { code: "INVALID_REQUEST", message: error.message } });
+        sendJson(response, error.status || 400, { error: { code: error.status === 401 ? "AI_AUTH_REQUIRED" : "AI_AUTH_FAILED", message: error.message } });
         return;
       }
       const messages = validateMessages(payload);

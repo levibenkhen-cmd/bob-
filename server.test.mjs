@@ -14,6 +14,7 @@ let receivedRequest;
 before(async () => {
   server = createServer({
     apiKey: "test-key",
+    supabaseLiveEnabled: false,
     fetchImpl: async (url, options) => {
       receivedRequest = { url, options };
       return new Response(JSON.stringify({
@@ -238,6 +239,7 @@ test("assignment drafting sends only mentor work and requires a single mentor tu
   let draftStatus = 200;
   const draftServer = createServer({
     apiKey: "test-key",
+    supabaseLiveEnabled: false,
     fetchImpl: async (url, options) => {
       draftRequest = options;
       return new Response(JSON.stringify(draftResponse), { status: draftStatus });
@@ -314,7 +316,7 @@ test("local AI verifies its model and supports every activity without a key or c
   let replyStatus = 200;
   let offline = false;
   const localServer = createServer({
-    provider: "ollama", apiKey: "", localModel: "qwen2.5:3b",
+    provider: "ollama", apiKey: "", localModel: "qwen2.5:3b", supabaseLiveEnabled: false,
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       assert.ok(url.startsWith("http://127.0.0.1:11434/"));
@@ -477,7 +479,7 @@ test("Cohere evaluation requires test acknowledgement and limits modes", async (
   let upstreamStatus = 200;
   let result = { finish_reason: "COMPLETE", message: { content: [{ type: "text", text: "A test answer." }] } };
   const cohereServer = createServer({
-    provider: "cohere", cohereKey: "test-cohere-key", cohereModel: "test-model",
+    provider: "cohere", cohereKey: "test-cohere-key", cohereModel: "test-model", supabaseLiveEnabled: false,
     fetchImpl: async (url, options) => {
       calls.push({ url, options });
       return Response.json(result, { status: upstreamStatus });

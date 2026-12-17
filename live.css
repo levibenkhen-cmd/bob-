@@ -39,4 +39,73 @@ textarea { min-height: 90px; resize: vertical; }
 #page-business-of-you .boy-flow-header h1, #page-business-of-you .boy-flow-intro h2, #page-business-of-you .boy-guided h2, #page-business-of-you .boy-summary-top h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; }
 #page-business-of-you { font-family: 'DM Sans', sans-serif; }
 #page-business-of-you button { cursor: pointer; }
+.live-workspace { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 30px; align-items: start; }
+.live-sidebar { position: sticky; top: 20px; min-width: 0; min-height: 520px; display: flex; flex-direction: column; padding: 18px 12px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }
+.live-sidebar-heading { display: grid; gap: 5px; padding: 0 10px 20px; }
+.live-sidebar-heading strong { font-size: 15px; }
+.live-nav { display: grid; gap: 4px; }
+.live-nav button { min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: #66776e; text-align: left; font-weight: 600; }
+.live-nav button:hover, .live-nav button[aria-current="page"] { background: #e6f0e5; color: #245c49; }
+.live-nav svg, .live-nav i, .live-workspace button svg, .live-workspace button i { width: 18px; height: 18px; flex: 0 0 18px; }
+.live-sidebar-bottom { display: grid; gap: 4px; margin-top: auto; padding: 18px 10px 0; border-top: 1px solid #dce6db; overflow-wrap: anywhere; }
+.live-sidebar-bottom span { color: #66776e; font-size: 11px; }
+.live-workspace-main { min-width: 0; }
+.live-title { padding-bottom: 20px; border-bottom: 1px solid #dce6db; }
+.live-title h1 { margin-bottom: 0; }
+.live-title > button { display: inline-flex; align-items: center; gap: 8px; }
+.live-people { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 22px; padding: 14px 0; border-bottom: 1px solid #dce6db; }
+.live-people h2 { margin: 0; font-size: 13px; }
+.live-people label { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; }
+.live-people select { width: auto; min-width: 170px; }
+.live-people p { margin: 0; font-size: 13px; }
+.live-welcome { padding: 30px; border: 1px solid #dce6db; border-radius: 8px; background: #e6f0e5; }
+.live-welcome h2 { margin: 12px 0 8px; font: 500 34px/1.1 'Newsreader', Georgia, serif; }
+.live-welcome p { max-width: 600px; margin: 0 0 20px; line-height: 1.65; }
+.live-welcome button { display: inline-flex; align-items: center; gap: 8px; }
+.live-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0 14px; }
+.live-section-heading h2 { margin: 0; font-size: 18px; }
+.live-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.live-quick-grid > button { min-width: 0; min-height: 82px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; color: #192b28; text-align: left; }
+.live-quick-grid > button:hover { border-color: #337a63; }
+.live-quick-grid > button > span:nth-child(2) { min-width: 0; flex: 1; }
+.live-quick-grid strong, .live-quick-grid small { display: block; }
+.live-quick-grid small { margin-top: 3px; color: #66776e; font-size: 12px; line-height: 1.4; }
+.live-quick-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 8px; background: #e6f0e5; color: #337a63; }
+.live-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(230px, .8fr); gap: 16px; margin-top: 24px; }
+.live-dashboard-block, .live-conversation, .live-progress, #admin-panel { min-width: 0; padding: 20px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }
+.live-dashboard-block .live-section-heading, .live-conversation .live-section-heading { margin-top: 0; }
+.live-dashboard-block p { overflow-wrap: anywhere; white-space: pre-line; }
+.live-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #337a63; font-size: 12px; font-weight: 700; }
+.live-empty { padding: 24px; border: 1px dashed #c8d8ca; border-radius: 8px; background: #fff; }
+.live-conversation .live-messages { min-height: 180px; padding: 12px; border: 1px solid #e1e9e0; border-radius: 8px; background: #f6f7f1; }
+.live-message { width: fit-content; max-width: min(85%, 620px); background: #fff; }
+.live-message.mine { justify-self: end; background: #e6f0e5; }
+#admin-panel h2:not(:first-child) { margin-top: 28px; }
+.live-feature-panel { min-width: 0; padding: 20px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }
+.live-feature-list { display: grid; gap: 10px; }
+.live-feature-card { min-width: 0; display: grid; gap: 8px; padding: 16px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }
+.live-feature-card strong { font-size: 15px; }
+.live-feature-card p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.live-feature-card > span { color: #337a63; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.live-feature-form { display: grid; gap: 10px; }
+.live-feature-form label { margin: 0; }
+.live-feature-copy { min-height: 22px; }
+@media (max-width: 850px) {
+	.live-workspace { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+	.live-sidebar { position: static; min-height: 0; padding: 12px; }
+	.live-sidebar-heading { padding-bottom: 10px; }
+	.live-nav { display: flex; overflow-x: auto; }
+	.live-nav button { flex: 0 0 auto; }
+	.live-sidebar-bottom { display: none; }
+	.live-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+	.live-main { width: calc(100% - 32px); }
+	.live-welcome { padding: 22px; }
+	.live-welcome h2 { font-size: 29px; }
+	.live-quick-grid, .live-dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+	.live-people { align-items: flex-start; flex-direction: column; }
+	.live-people label { width: 100%; flex-wrap: wrap; }
+	.live-people select { flex: 1; }
+}
 @media (max-width: 600px) { .live-header { flex-wrap: wrap; gap: 10px; } .live-header > a:not(.live-brand) { margin-left: auto; } .live-title { align-items: flex-start; flex-direction: column; } #workspace > section { padding: 16px; } }

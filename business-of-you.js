@@ -165,7 +165,7 @@
     if (planName) planName.textContent = `${studentName}’s plan`;
     if (status) status.textContent = !studentId ? 'Choose a student to open a plan' : !saveAvailable ? 'Browser storage unavailable; changes stay in this tab' : workspaceRole === 'mentor' ? 'Read-only student plan' : liveStorage ? 'Changes save to your account' : 'Changes save in this browser';
     const privacy = root.querySelector('.boy-flow-privacy');
-    if (privacy && liveStorage) privacy.textContent = 'Pilot workspace: use sample information while access controls are being verified.';
+    if (privacy && liveStorage) privacy.textContent = 'Account workspace: do not enter sensitive student information while access controls are being verified.';
     const legacy = root.querySelector('[data-boy-legacy]');
     const legacySection = root.querySelector('.boy-legacy');
     const currentFields = new Set(['who', 'where', 'priority', 'goalShort', 'goalMedium', 'goalLong', 'purpose', 'learning', 'action', 'target', 'actionDate', 'evidence', 'recorded', 'action2', 'target2', 'actionWhen2', 'evidence2', 'recorded2', 'action3', 'target3', 'actionWhen3', 'evidence3', 'recorded3', 'risks', 'routines', 'helper', 'helpRequest', 'accomplished', 'learned', 'nextQuarter']);

@@ -18,6 +18,7 @@ test('database policies isolate students, assigned mentors, pending users and ad
       grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;
       create publication supabase_realtime;`);
     await db.exec(await readFile(new URL('./supabase/migrations/202612160001_mentorize_access.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('./supabase/migrations/202612170002_mentorize_feature_parity.sql', import.meta.url), 'utf8'));
     for (const id of [student, otherStudent, mentor, otherMentor, admin, pending]) {
       await db.query('insert into auth.users (id, raw_user_meta_data) values ($1, $2)', [id, JSON.stringify({ display_name: 'Fake account', role: 'admin', status: 'active' })]);
     }
@@ -42,14 +43,36 @@ test('database policies isolate students, assigned mentors, pending users and ad
     assert.equal((await db.query('select * from public.mentorize_messages')).rows.length, 1);
     assert.equal((await db.query('update public.mentorize_plans set answers = $1 returning student_id', ['{}'])).rows.length, 0);
     await db.query('insert into public.mentorize_messages (student_id, mentor_id, body) values ($1, $2, $3)', [student, mentor, 'Fake mentor message']);
+    const work = await db.query("insert into public.mentorize_work_assignments (student_id, mentor_id, kind, title, instructions, challenge_id, topic) values ($1, $2, 'mission', 'Build a local idea', 'Explain a safe sample idea.', 'paper-bridge', 'Business and AI') returning id", [student, mentor]);
+    const assignmentId = work.rows[0].id;
+    await as(student);
+    await db.query("insert into public.mentorize_submissions (assignment_id, student_id, body, status) values ($1, $2, 'My non-sensitive sample work.', 'submitted')", [assignmentId, student]);
+    await db.query("insert into public.mentorize_mission_progress (student_id, challenge_id, completed_steps, status, points) values ($1, 'paper-bridge', '[0,1]'::jsonb, 'in_progress', 40)", [student]);
+    await as(mentor);
+    await db.query("update public.mentorize_submissions set status = 'returned' where assignment_id = $1", [assignmentId]);
+    const submission = await db.query('select id from public.mentorize_submissions where assignment_id = $1', [assignmentId]);
+    await db.query('insert into public.mentorize_feedback (submission_id, mentor_id, feedback) values ($1, $2, $3)', [submission.rows[0].id, mentor, 'Clear sample work. Try explaining the tradeoff.']);
+    assert.equal((await db.query('select * from public.mentorize_feedback')).rows.length, 1);
     await as(otherMentor);
     assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 0);
     assert.equal((await db.query('select * from public.mentorize_messages')).rows.length, 0);
+    assert.equal((await db.query('select * from public.mentorize_work_assignments')).rows.length, 0);
+    assert.equal((await db.query('select * from public.mentorize_submissions')).rows.length, 0);
+    assert.equal((await db.query('select * from public.mentorize_feedback')).rows.length, 0);
     await assert.rejects(db.query('insert into public.mentorize_messages (student_id, mentor_id, body) values ($1, $2, $3)', [student, mentor, 'Not authorized']));
     await as(otherStudent);
     assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 0);
     assert.equal((await db.query('select * from public.mentorize_messages')).rows.length, 0);
     assert.equal((await db.query('select * from public.mentorize_profiles where id = $1', [student])).rows.length, 0);
+    await db.query('insert into public.mentorize_plans (student_id, answers) values ($1, $2)', [otherStudent, JSON.stringify({ who: 'Other student plan' })]);
+    await db.query('insert into public.mentorize_progress (student_id, note) values ($1, $2)', [otherStudent, 'Other student progress']);
+    await as(student);
+    assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 1);
+    assert.equal((await db.query('select * from public.mentorize_plans where student_id = $1', [otherStudent])).rows.length, 0);
+    assert.equal((await db.query('select * from public.mentorize_progress where student_id = $1', [otherStudent])).rows.length, 0);
+    await as(mentor);
+    assert.equal((await db.query('select * from public.mentorize_plans where student_id = $1', [otherStudent])).rows.length, 0);
+    assert.equal((await db.query('select * from public.mentorize_progress where student_id = $1', [otherStudent])).rows.length, 0);
     await as(pending);
     assert.equal((await db.query('select * from public.mentorize_profiles')).rows.length, 1);
     assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 0);
@@ -58,7 +81,11 @@ test('database policies isolate students, assigned mentors, pending users and ad
     assert.equal((await db.query('select * from public.mentorize_profiles')).rows.length, 6);
     await assert.rejects(db.query("update public.mentorize_profiles set role = 'admin' where id = $1", [pending]));
     await db.query("update public.mentorize_profiles set status = 'active' where id = $1", [pending]);
+    await db.query("update public.mentorize_profiles set status = 'disabled' where id = $1", [otherStudent]);
     await db.query('update public.mentorize_assignments set active = false where student_id = $1 and mentor_id = $2', [student, mentor]);
+    await as(otherStudent);
+    assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 0);
+    await assert.rejects(db.query('insert into public.mentorize_progress (student_id, note) values ($1, $2)', [otherStudent, 'Disabled account']));
     await as(mentor);
     assert.equal((await db.query('select * from public.mentorize_plans')).rows.length, 0);
     assert.equal((await db.query('select * from public.mentorize_messages')).rows.length, 0);
