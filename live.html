@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account workspace | The Business of You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="business-of-you.css?v=2">
+  <link rel="stylesheet" href="live.css">
+  <script defer src="node_modules/@supabase/supabase-js/dist/umd/supabase.js"></script>
+  <script defer src="business-of-you.js"></script>
+  <script defer src="live.js"></script>
+</head>
+<body>
+  <header class="live-header"><a href="mentorize.html" class="live-brand"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><strong>The Business of You</strong></a><a href="mentorize.html">Browser demo</a><button type="button" id="sign-out" hidden>Sign out</button></header>
+  <main class="live-main">
+    <p class="live-pilot-note">Account pilot: use test accounts and fake information only. Not ready for real student information.</p>
+    <p id="live-status" role="status" aria-live="polite">Checking account setup...</p>
+    <section id="setup" hidden><h1>Account access is not enabled.</h1><p>The existing browser demo remains available while an adult completes and verifies the account setup. Do not enter real student information yet.</p><a href="mentorize.html">Open the browser demo</a></section>
+    <section id="auth" hidden><span class="live-kicker">ACCOUNT WORKSPACE</span><h1>Sign in.</h1><p>New accounts are students and require administrator approval.</p><form id="auth-form"><label>Display name <span>(new accounts)</span><input name="displayName" maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="live-actions"><button type="submit" name="action" value="signin">Sign in</button><button type="submit" name="action" value="signup" class="secondary">Create student account</button></div></form></section>
+    <section id="waiting" hidden><h1>Account awaiting approval.</h1><p id="waiting-copy">An administrator must approve your account before you can use the workspace.</p></section>
+    <div id="workspace" hidden><div class="live-title"><div><span class="live-kicker" id="role-label"></span><h1 id="welcome-name">Your workspace</h1></div><button type="button" id="refresh">Refresh</button></div>
+      <section id="admin-panel" hidden><h2>Accounts</h2><p>Approve or disable accounts and assign active students to active mentors.</p><div id="roster" class="live-list"></div><h2>Mentor relationships</h2><form id="assignment-form" class="live-row"><label>Student<select name="student" required></select></label><label>Mentor<select name="mentor" required></select></label><button type="submit">Assign mentor</button></form><div id="admin-assignments" class="live-list"></div></section>
+      <section id="people-panel" hidden><div id="people-heading"><h2>Your connections</h2><p>Only active, assigned students and mentors appear here.</p></div><label id="student-selector-label" hidden>Student<select id="student-selector"></select></label><label id="mentor-selector-label" hidden>Mentor<select id="mentor-selector"></select></label><p id="connection-status"></p></section>
+      <section id="plan-panel" hidden><div class="shell" data-theme="light"><div id="page-business-of-you"><div id="business-of-you-app"></div></div></div></section>
+      <section id="progress-panel" hidden><h2>Progress notes</h2><div id="progress-list" class="live-list"></div><form id="progress-form"><label>Add a progress note<textarea name="note" maxlength="4000" required></textarea></label><button type="submit">Add note</button></form></section>
+      <section id="messages-panel" hidden><h2>Messages</h2><p id="message-person"></p><div id="messages" class="live-messages" aria-live="polite"></div><form id="message-form"><label>Message<textarea name="message" maxlength="4000" required></textarea></label><button type="submit">Send message</button></form></section>
+    </div>
+  </main>
+</body>
+</html>

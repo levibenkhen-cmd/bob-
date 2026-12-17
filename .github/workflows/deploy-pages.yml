@@ -22,9 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify the account pilot
+        run: npm test
+      - name: Build the account pilot
+        run: npm run build:account-pilot
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          SUPABASE_LIVE_ENABLED: ${{ vars.SUPABASE_LIVE_ENABLED }}
+      - name: Require explicit pilot configuration
+        run: node -e "if (!require('./dist-account-pilot/live-config.json').enabled) { console.error('Configure the public Supabase URL, publishable key, and pilot opt-in as repository variables before deploying.'); process.exit(1); }"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist-account-pilot
       - id: deployment
         uses: actions/deploy-pages@v4
