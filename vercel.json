@@ -3,8 +3,10 @@
   "buildCommand": "npm run build:account-pilot",
   "outputDirectory": "dist-account-pilot",
   "framework": null,
+  "redirects": [
+    { "source": "/mentorize.html", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/mentorize.html", "destination": "/" },
     { "source": "/api/health", "destination": "/api/index" },
     { "source": "/api/ai/chat", "destination": "/api/index" }
   ],

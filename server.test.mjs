@@ -301,10 +301,13 @@ test("assignment drafting sends only mentor work and requires a single mentor tu
   }
 });
 
-test("static server serves Mentorize and keeps environment files private", async () => {
-  const page = await fetch(`${baseUrl}/mentorize.html`);
-  assert.equal(page.status, 200);
-  assert.match(await page.text(), /page-ai-coach/);
+test("static server routes the old demo URL home and keeps environment files private", async () => {
+  const page = await fetch(`${baseUrl}/mentorize.html`, { redirect: "manual" });
+  assert.equal(page.status, 302);
+  assert.equal(page.headers.get("location"), "./");
+  const homepage = await fetch(`${baseUrl}/`);
+  assert.equal(homepage.status, 200);
+  assert.match(await homepage.text(), /Turn a question into forward motion/);
   const secret = await fetch(`${baseUrl}/.env`);
   assert.equal(secret.status, 404);
 });

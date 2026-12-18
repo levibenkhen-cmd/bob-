@@ -6,14 +6,15 @@ import test from 'node:test';
 import { buildAccountPilot } from './build-account-pilot.mjs';
 
 test('static account build contains only public pilot files and requires explicit configuration', async () => {
+  const vercel = JSON.parse(await readFile(new URL('./vercel.json', import.meta.url), 'utf8'));
+  assert.ok(vercel.redirects.some(route => route.source === '/mentorize.html' && route.destination === '/'));
   const directory = await mkdtemp(join(tmpdir(), 'mentorize-build-'));
   try {
     const disabled = join(directory, 'disabled');
     await buildAccountPilot({ output: disabled, env: {} });
     assert.deepEqual(JSON.parse(await readFile(join(disabled, 'live-config.json'), 'utf8')), { enabled: false });
     assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /Turn a question into forward motion/);
-    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html"/);
-    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html"/);
+    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html\?from=story-reel"/);
     assert.match(await readFile(join(disabled, 'live.html'), 'utf8'), /do not enter sensitive student information/i);
     assert.ok((await stat(join(disabled, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'))).isFile());
     assert.ok((await stat(join(disabled, 'assets', 'mentorize', 'jets-logo.jpeg'))).isFile());
