@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Business of You | Homepage concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --ink: #192b28; --muted: #65756e; --accent: #337a63; --paper: #f7f8f4; --line: #dce5df; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #38896c; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .compare { position: sticky; top: 0; z-index: 20; display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; padding: 8px 18px; background: #192522; color: #fff; }
+    .compare-label { color: #bac8c0; font: 10px 'DM Mono', monospace; text-transform: uppercase; white-space: nowrap; }
+    .compare-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .compare-tabs::-webkit-scrollbar { display: none; }
+    .compare-tabs button { flex: 0 0 auto; padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: #d2dcd5; font-size: 11px; }
+    .compare-tabs button[aria-selected="true"] { background: #ecf5ee; color: #192b28; }
+    .concept { overflow: clip; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { color: var(--accent); font: 11px/1.5 'DM Mono', monospace; text-transform: uppercase; }
+    .pill { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 21px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .pill:hover { background: #315146; }
+    .pill.light { border-color: #d9e2d9; background: #fff; color: var(--ink); }
+    .pill.light:hover { background: #edf4ee; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 13px; }
+    .brand img { width: 52px; height: 28px; object-fit: contain; background: #fff; }
+    .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .site-nav nav { display: flex; align-items: center; gap: 26px; }
+    .site-nav nav a { color: #5f6c65; font-size: 12px; text-decoration: none; }
+    .site-nav nav a:hover, .footer a:hover { text-decoration: underline; }
+    .site-nav .pill { min-height: 38px; padding: 8px 15px; font-size: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 700px; margin: 12px 0 24px; font: 500 50px/1.06 'Newsreader', Georgia, serif; }
+    .section-copy { max-width: 580px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer a { color: inherit; text-decoration: none; }
+
+    .concept-one { --ink: #192b28; --muted: #66776e; --accent: #337a63; --paper: #f6f7f1; --line: #dce6db; background: var(--paper); }
+    .concept-one .site-nav { width: min(780px, calc(100% - 48px)); margin: 24px auto 0; padding: 7px 8px 7px 17px; border-radius: 999px; background: #fff; box-shadow: 0 8px 35px #223a2912; }
+    .one-hero { padding: 92px 20px 72px; text-align: center; }
+    .one-hero h1 { max-width: 850px; margin: 15px auto 17px; font: 500 78px/.98 'Newsreader', Georgia, serif; }
+    .one-hero p { max-width: 560px; margin: 0 auto 27px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .one-hero .quiet { margin: 18px 0 0; color: #88968c; font: 10px 'DM Mono', monospace; }
+    .one-showcase { padding: 28px 28px 0; border-radius: 24px 24px 0 0; background: #d9eadb; }
+    .app-preview { max-width: 900px; margin: 0 auto; overflow: hidden; border: 1px solid #dfe5df; border-radius: 10px 10px 0 0; background: #fff; color: #263b32; box-shadow: 0 15px 40px #27493716; }
+    .app-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border-bottom: 1px solid #ebefeb; color: #76847a; font-size: 11px; }
+    .app-top strong { color: #263b32; }
+    .app-content { padding: 30px; }
+    .app-content h3 { margin: 6px 0; font-size: 22px; }
+    .app-content > p { margin: 0; color: #6f7c74; font-size: 12px; }
+    .app-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .app-question { min-height: 128px; display: flex; flex-direction: column; gap: 9px; padding: 17px; border: 1px solid #e3ebe3; border-radius: 8px; background: #f8faf6; }
+    .app-question small { color: #54856a; font: 10px 'DM Mono', monospace; }
+    .app-question strong { font-size: 13px; }
+    .app-question span { color: #819087; font-size: 11px; line-height: 1.5; }
+    .one-section { text-align: center; }
+    .one-section .section-heading, .one-section .section-copy { margin-right: auto; margin-left: auto; }
+    .one-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 45px; text-align: left; }
+    .one-step { min-height: 190px; padding: 26px; border: 1px solid #e7ece5; border-radius: 12px; background: #fff; }
+    .one-step small { color: var(--accent); font: 11px 'DM Mono', monospace; }
+    .one-step h3 { margin: 25px 0 8px; font-size: 17px; }
+    .one-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .one-mentor { padding: 70px; border-radius: 16px; background: #213e33; color: #f6faf4; }
+    .one-mentor .eyebrow { color: #a7d7bb; }
+    .one-mentor .section-copy { color: #c3d3c7; }
+    .one-mentor a { color: #fff; font-size: 13px; font-weight: 700; text-underline-offset: 4px; }
+    .end-cta { padding: 100px 20px; text-align: center; }
+    .end-cta h2 { margin: 12px auto; font: 500 58px/1 'Newsreader', Georgia, serif; }
+    .end-cta p { max-width: 500px; margin: 0 auto 24px; color: var(--muted); line-height: 1.6; }
+    .concept-faq { padding: 75px 0; border-top: 1px solid var(--line); }
+    .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; }
+    .faq-layout h2 { margin: 12px 0; font: 500 44px/1.1 'Newsreader', Georgia, serif; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: '+'; color: var(--accent); font-size: 21px; line-height: 1; }
+    .faq-list details[open] summary::after { content: '−'; }
+    .faq-list p { max-width: 580px; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .concept-two { --ink: #152b25; --muted: #64736a; --accent: #286d56; --line: #dce5dc; background: #f5f7f2; }
+    .concept-two .site-nav, .concept-three .site-nav, .concept-four .site-nav, .concept-five .site-nav { min-height: 76px; }
+    .two-hero { position: relative; min-height: 630px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #233f35; color: #fff; text-align: center; }
+    .two-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .two-hero::after { position: absolute; inset: 0; background: #142920b8; content: ''; }
+    .two-hero-content { position: relative; z-index: 1; width: min(840px, calc(100% - 48px)); padding: 90px 0 100px; }
+    .two-hero .eyebrow { color: #c3dfca; }
+    .two-hero h1 { margin: 20px 0; font: 500 76px/1.04 'Newsreader', Georgia, serif; }
+    .two-hero p { max-width: 560px; margin: 0 auto 28px; color: #e0ebe0; font-size: 17px; line-height: 1.6; }
+    .two-hero .pill { border-color: #fff; background: #fff; color: #183229; }
+    .two-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .two-intro .section-heading { margin-top: 0; }
+    .two-intro .section-copy { margin-top: 0; }
+    .two-journey { background: #e3ede3; }
+    .two-journey-header { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+    .two-path { margin-top: 34px; border-top: 1px solid #bdcfc0; }
+    .two-path article { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 18px; align-items: baseline; padding: 29px 0; border-bottom: 1px solid #bdcfc0; }
+    .two-path small { color: var(--accent); font: 11px 'DM Mono', monospace; }
+    .two-path h3 { margin: 0; font: 500 27px 'Newsreader', Georgia, serif; }
+    .two-path p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .two-mentor { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+    .two-people { min-height: 360px; display: flex; align-items: end; justify-content: center; gap: 16px; padding: 30px 30px 0; background: #d9e8dc; }
+    .two-people img { width: min(44%, 190px); max-height: 310px; object-fit: cover; object-position: center top; }
+    .two-mentor h2 { margin-top: 12px; }
+    .two-mentor .pill { margin-top: 10px; }
+    .concept-three { --ink: #2a2520; --muted: #766e65; --accent: #af563e; --line: #ded8ce; background: #f7f5ef; }
+    .concept-three .site-nav { border-bottom: 1px solid var(--line); }
+    .concept-three .brand { font-family: 'Space Grotesk', sans-serif; }
+    .three-hero { padding: 78px 0 0; }
+    .three-hero-meta { display: flex; justify-content: space-between; gap: 20px; color: #8d7e71; font: 11px 'DM Mono', monospace; text-transform: uppercase; }
+    .three-hero h1 { max-width: 980px; margin: 42px 0 28px; font: 500 90px/.95 'Newsreader', Georgia, serif; }
+    .three-hero h1 em { color: #b15c43; font-weight: 400; }
+    .three-hero-copy { display: flex; justify-content: space-between; gap: 35px; align-items: end; padding-bottom: 56px; }
+    .three-hero-copy p { max-width: 510px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .three-note { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding: 50px; background: #e8eee1; }
+    .three-note h2 { max-width: 420px; margin: 12px 0 0; font: 500 40px/1.1 'Newsreader', Georgia, serif; }
+    .three-note-list { border-top: 1px solid #b5c5b4; }
+    .three-note-list div { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid #b5c5b4; font-weight: 600; }
+    .three-note-list small { color: #9c5847; font: 11px 'DM Mono', monospace; }
+    .three-chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .three-chapter { padding-top: 20px; border-top: 2px solid #39493e; }
+    .three-chapter h3 { margin: 24px 0 12px; font: 500 28px 'Newsreader', Georgia, serif; }
+    .three-chapter p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .three-mentor { display: flex; justify-content: space-between; gap: 35px; align-items: end; padding: 60px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .three-mentor .section-heading { margin-bottom: 0; }
+    .three-mentor p { max-width: 440px; margin-bottom: 0; }
+    .concept-four { --ink: #20342e; --muted: #65756a; --accent: #286f55; --line: #d9e5d7; background: #f6f9f2; font-family: Manrope, sans-serif; }
+    .concept-four .site-nav { border-bottom: 1px solid var(--line); }
+    .four-hero { padding: 82px 0 62px; text-align: center; }
+    .four-hero h1 { max-width: 900px; margin: 15px auto 16px; font-size: 70px; line-height: 1.06; font-weight: 800; }
+    .four-hero p { max-width: 570px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .four-preview { padding: 30px 45px 0; background: #c6e7c7; }
+    .four-preview .app-preview { max-width: 920px; }
+    .four-preview .app-questions { gap: 10px; }
+    .four-preview .app-question:nth-child(2) { background: #fff8df; }
+    .four-preview .app-question:nth-child(3) { background: #f4edfa; }
+    .four-features { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch; }
+    .four-feature { padding: 34px; background: #e7f1e4; }
+    .four-feature.secondary { background: #fff0e3; }
+    .four-feature h3 { margin: 32px 0 12px; font-size: 25px; }
+    .four-feature p { max-width: 380px; color: #65756a; font-size: 14px; line-height: 1.7; }
+    .four-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .four-list span { padding: 8px 11px; border-radius: 6px; background: #fff; font-size: 12px; font-weight: 700; }
+    .four-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 45px; }
+    .four-steps article { padding: 20px 0; border-top: 1px solid #adc4ad; }
+    .four-steps h3 { font-size: 17px; }
+    .four-steps p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .concept-four .section-heading { font-family: Manrope, sans-serif; font-size: 43px; font-weight: 800; }
+    .concept-five { --ink: #263333; --muted: #627473; --accent: #387c80; --line: #dbe5e2; background: #f1f7f5; font-family: 'Space Grotesk', sans-serif; }
+    .concept-five .site-nav { border-bottom: 1px solid var(--line); }
+    .five-hero { padding: 90px 0 64px; text-align: center; }
+    .five-hero h1 { max-width: 940px; margin: 18px auto; font-size: 72px; line-height: 1.04; font-weight: 600; }
+    .five-hero h1 span { color: #438989; }
+    .five-hero p { max-width: 600px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .five-conversation { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #c5dcd5; }
+    .five-voice { min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: 40px; background: #dceee7; }
+    .five-voice.mentor { background: #dfeaf0; }
+    .five-voice strong { max-width: 400px; font: 500 30px/1.2 'Newsreader', Georgia, serif; }
+    .five-voice small { color: #4b736b; font: 11px 'DM Mono', monospace; }
+    .five-voice p { max-width: 400px; margin: 0; color: #5c706a; font-size: 14px; line-height: 1.65; }
+    .five-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 42px; }
+    .five-track article { padding: 24px; border-top: 3px solid #6ea69d; background: #fff; }
+    .five-track article:nth-child(2) { border-color: #c88d6c; }
+    .five-track article:nth-child(3) { border-color: #d0ad60; }
+    .five-track h3 { margin: 28px 0 10px; font-size: 17px; }
+    .five-track p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .five-final { padding: 70px; background: #273f3b; color: #fff; }
+    .five-final .eyebrow { color: #a6d9c7; }
+    .five-final .section-copy { color: #c5d7ce; }
+    @media (max-width: 700px) {
+      .compare { justify-content: flex-start; }
+      .compare-label { display: none; }
+      .compare-tabs { width: 100%; }
+      .site-nav nav { display: none; }
+      .site-nav .brand span { max-width: 125px; }
+      .one-hero { padding: 65px 16px 50px; }
+      .one-hero h1 { font-size: 52px; }
+      .app-content { padding: 20px; }
+      .app-questions, .one-steps { grid-template-columns: 1fr; }
+      .app-question { min-height: 0; }
+      .section { padding: 70px 0; }
+      .section-heading { font-size: 39px; }
+      .one-mentor { padding: 36px 26px; }
+      .footer { align-items: flex-start; flex-direction: column; }
+      .end-cta h2 { font-size: 46px; }
+      .two-hero { min-height: 570px; }
+      .two-hero h1 { font-size: 49px; }
+      .two-intro, .two-mentor, .three-note, .four-features, .five-conversation { grid-template-columns: 1fr; gap: 24px; }
+      .two-path article { grid-template-columns: 35px 1fr; }
+      .two-path article p { grid-column: 2; }
+      .two-people { min-height: 280px; }
+      .three-hero { padding-top: 55px; }
+      .three-hero-meta span:last-child { display: none; }
+      .three-hero h1 { margin-top: 32px; font-size: 58px; }
+      .three-hero-copy, .three-mentor { align-items: flex-start; flex-direction: column; }
+      .three-note { padding: 28px; }
+      .three-chapters, .four-steps, .five-track { grid-template-columns: 1fr; }
+      .four-hero h1, .five-hero h1 { font-size: 48px; }
+      .four-preview { padding: 18px 18px 0; }
+      .concept-four .section-heading { font-size: 34px; }
+      .five-voice, .five-final { padding: 30px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Dark reference-language pass: kept independent of the live app. */
+    :root { --ink: #f5f5f7; --muted: #a0a0a7; --accent: #ff7a45; --paper: #0a0a0c; --line: #2a2a2e; }
+    body { background: #0a0a0c; color: #f5f5f7; font-family: 'Manrope', 'DM Sans', sans-serif; }
+    .compare { position: sticky; min-height: 58px; border-bottom: 1px solid #242429; background: #0a0a0ceb; backdrop-filter: blur(14px); }
+    .compare-label { color: #77777f; }
+    .compare-tabs button { border: 1px solid transparent; color: #a7a7ae; }
+    .compare-tabs button[aria-selected="true"] { border-color: #303036; background: #18181c; color: #fff; }
+    .wrap { width: min(1180px, calc(100% - 48px)); }
+    .concept { background: #0a0a0c; color: #f5f5f7; }
+    .concept .site-nav { position: sticky !important; top: 58px; z-index: 12; }
+    .site-nav { min-height: 78px; border: 0; border-bottom: 1px solid #242429; border-radius: 0; box-shadow: none; background: #0a0a0c; }
+    .concept-one .site-nav { width: 100%; min-height: 78px; margin: 0; padding: 0 max(24px, calc((100% - 1180px) / 2)); border-radius: 0; background: #0a0a0c; }
+    .brand, .site-nav nav a, .footer, .footer a { color: #b0b0b6; }
+    .brand { color: #f5f5f7; }
+    .brand img { border: 1px solid #35353a; border-radius: 7px; background: #151518; }
+    .pill { min-height: 46px; border: 1px solid #ff7a45; border-radius: 8px; background: #ff7a45; color: #fff; box-shadow: none; }
+    .pill:hover { border-color: #ff956d; background: #ff956d; }
+    .pill.light { border-color: #34343a; background: transparent; color: #f5f5f7; }
+    .pill.light:hover { border-color: #5a5a62; background: #17171a; }
+    .eyebrow { color: #ff956d; }
+    .section { border-top: 1px solid #242429; }
+    .section-heading { color: #f5f5f7; }
+    .section-copy, .one-step p, .three-chapter p, .four-feature p, .five-track p { color: #a0a0a7; }
+    .one-hero, .four-hero, .five-hero { position: relative; background: radial-gradient(circle at 50% 38%, rgba(255,122,69,.12), transparent 28%), #0a0a0c; }
+    .one-hero h1, .four-hero h1, .five-hero h1 { color: #f5f5f7; }
+    .one-hero p, .one-hero .quiet, .four-hero p, .five-hero p { color: #a0a0a7; }
+    .one-showcase, .four-preview { border: 1px solid #242429; border-radius: 16px 16px 0 0; background: linear-gradient(180deg, rgba(255,122,69,.08), transparent 70%), #111114; }
+    .app-preview { border: 1px solid #34343a; border-radius: 12px 12px 0 0; background: #111114; color: #f5f5f7; box-shadow: none; }
+    .app-top { border-bottom: 1px solid #29292e; color: #85858d; }
+    .app-top strong, .app-content h3, .app-question strong { color: #f5f5f7; }
+    .app-content > p, .app-question span { color: #96969e; }
+    .app-question { border: 1px solid #303036; border-radius: 12px; background: #151518; }
+    .app-question small { color: #ff956d; }
+    .one-step, .four-feature, .five-track article { border: 1px solid #2a2a2e; border-radius: 12px; background: #111114; }
+    .one-step small, .four-feature .eyebrow { color: #ff956d; }
+    .one-mentor, .five-final { border: 1px solid #313136; border-radius: 14px; background: #111114; color: #f5f5f7; }
+    .one-mentor .section-copy, .one-mentor .eyebrow, .five-final .section-copy { color: #a0a0a7; }
+    .end-cta { border-top: 1px solid #242429; background: radial-gradient(circle at 50% 70%, rgba(255,122,69,.10), transparent 28%), #0a0a0c; }
+    .end-cta h2 { color: #f5f5f7; }
+    .end-cta p { color: #a0a0a7; }
+    .concept-faq, .faq-layout, .faq-list, .faq-list details, .footer { border-color: #242429; }
+    .faq-layout h2, .faq-list summary, .two-journey h3, .three-hero h1, .three-chapter h3, .three-note h2 { color: #f5f5f7; }
+    .faq-list p, .three-hero-meta, .three-hero-copy p { color: #a0a0a7; }
+    .concept-two .site-nav, .concept-three .site-nav, .concept-four .site-nav, .concept-five .site-nav { background: #0a0a0c; }
+    .two-hero { min-height: 680px; background: radial-gradient(circle at 50% 42%, rgba(255,122,69,.10), transparent 24%), #0a0a0c; }
+    .two-hero::after { background: linear-gradient(180deg, rgba(10,10,12,.15), #0a0a0c 92%); }
+    .two-hero video { opacity: .38; filter: grayscale(.25) contrast(.9); }
+    .two-hero h1, .two-hero p { color: #f5f5f7; }
+    .two-hero p { color: #c7c7cc; }
+    .two-intro, .two-journey, .two-people { background: #0a0a0c; }
+    .two-journey { border-top: 1px solid #242429; }
+    .two-path { border-color: #242429; }
+    .two-path article { border-color: #242429; }
+    .two-path p { color: #a0a0a7; }
+    .two-people { border: 1px solid #242429; border-radius: 14px; background: linear-gradient(135deg, #17171a, #101012); }
+    .three-hero { padding-top: 92px; }
+    .three-hero h1 { font-family: 'Manrope', 'DM Sans', sans-serif; letter-spacing: -.06em; }
+    .three-hero h1 em { color: #ff956d; }
+    .three-note { border: 1px solid #242429; border-radius: 14px; background: #111114; }
+    .three-note-list, .three-note-list div { border-color: #29292e; }
+    .three-chapter { border-top-color: #34343a; }
+    .three-mentor { border-color: #242429; }
+    .four-preview .app-question:nth-child(2), .four-preview .app-question:nth-child(3) { background: #151518; }
+    .four-feature { background: #111114; }
+    .four-feature.secondary { background: #151518; }
+    .four-list span { border: 1px solid #303036; background: #0a0a0c; color: #c6c6cb; }
+    .four-steps article { border-top-color: #303036; }
+    .five-conversation { gap: 1px; background: #242429; }
+    .five-voice, .five-voice.mentor { background: #111114; }
+    .five-voice small { color: #ff956d; }
+    .five-voice strong { color: #f5f5f7; }
+    .five-voice p { color: #a0a0a7; }
+    .five-track article { border-top: 1px solid #ff956d; }
+    .five-track article:nth-child(2) { border-top-color: #72727a; }
+    .five-track article:nth-child(3) { border-top-color: #3f3f46; }
+    .mockup-image-band { width: min(1180px, calc(100% - 48px)); margin: 0 auto 0; }
+    .concept-one .one-hero, .concept-two .two-hero, .concept-three .three-hero, .concept-four .four-hero, .concept-five .five-hero { isolation: isolate; }
+    .concept-one .one-hero, .concept-two .two-hero, .concept-three .three-hero, .concept-four .four-hero, .concept-five .five-hero { background-position: center 58%; background-repeat: no-repeat; background-size: cover; }
+    .concept-one .one-hero, .concept-four .four-hero, .concept-five .five-hero { background-image: linear-gradient(180deg, rgba(10,10,12,.08), rgba(10,10,12,.18)), url('assets/mentorize/classroom.jpg'); }
+    .concept-three .three-hero { background-image: linear-gradient(180deg, rgba(10,10,12,.06), rgba(10,10,12,.16)), url('assets/mentorize/classroom.jpg'); }
+    .concept-two .two-hero { background-image: linear-gradient(180deg, rgba(10,10,12,.04), rgba(10,10,12,.12)), url('assets/mentorize/classroom.jpg'); }
+    .concept-two .two-hero video { display: none; }
+    .concept-two .two-hero::after { background: linear-gradient(180deg, rgba(10,10,12,.08), rgba(10,10,12,.32) 92%); }
+    .mockup-image-frame { display: none; }
+    .mockup-image-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 58%; }
+    .mockup-image-frame::after { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, transparent 58%, rgba(10,10,12,.38)); content: ''; pointer-events: none; }
+    .mockup-image-caption { display: none; }
+    .one-hero + .mockup-image-band, .two-hero + .mockup-image-band, .three-hero + .mockup-image-band, .four-hero + .mockup-image-band, .five-hero + .mockup-image-band { margin-top: 0; }
+    @media (max-width: 700px) { .mockup-image-band { width: calc(100% - 32px); } .mockup-image-frame { aspect-ratio: 4 / 3; border-radius: 10px; } .mockup-image-caption { align-items: flex-start; flex-direction: column; gap: 4px; } }
+    @media (hover:hover) { .pill, .app-preview, .one-step, .four-feature, .five-track article { transition: border-color .18s ease, background-color .18s ease, transform .18s ease; } .pill:hover, .one-step:hover, .four-feature:hover, .five-track article:hover { transform: translateY(-2px); } }
+  </style>
+</head>
+<body>
+  <div class="compare" aria-label="Homepage concept selector"><span class="compare-label">Compare concepts</span><div class="compare-tabs" role="tablist" aria-label="Choose a homepage concept"><button type="button" role="tab" id="tab-one" aria-controls="one" aria-selected="true" data-concept="one">01 &nbsp; The Field Guide</button><button type="button" role="tab" id="tab-two" aria-controls="two" aria-selected="false" data-concept="two">02 &nbsp; The Journey</button><button type="button" role="tab" id="tab-three" aria-controls="three" aria-selected="false" data-concept="three">03 &nbsp; The Journal</button><button type="button" role="tab" id="tab-four" aria-controls="four" aria-selected="false" data-concept="four">04 &nbsp; The Studio</button><button type="button" role="tab" id="tab-five" aria-controls="five" aria-selected="false" data-concept="five">05 &nbsp; The Conversation</button></div></div>
+  <main>
+    <article class="concept concept-one" id="one" role="tabpanel" aria-labelledby="tab-one">
+      <header class="site-nav"><a class="brand" href="#one"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav aria-label="Concept one navigation"><a href="#one-journey">The journey</a><a href="#one-mentor">For mentors</a><a href="#one-start">Get started</a></nav><a class="pill" href="mentorize.html">Open demo <span aria-hidden="true">&#8599;</span></a></header>
+      <section class="one-hero"><span class="eyebrow">A student development experience</span><h1>The Business<br>of You.</h1><p>Get to know yourself, explore where you want to go, and make a plan for what comes next.</p><div class="hero-actions"><a class="pill" href="mentorize.html">Explore the demo <span aria-hidden="true">&#8599;</span></a><a class="pill light" href="#one-journey">See how it works <span aria-hidden="true">&#8595;</span></a></div><p class="quiet">YOUR DIRECTION. YOUR PLAN. YOUR PACE.</p></section>
+      <div class="wrap"><div class="one-showcase"><div class="app-preview" aria-label="Illustration of the three-question plan"><div class="app-top"><strong>The Business of You</strong><span>MY PERSONAL PLAN</span></div><div class="app-content"><span class="eyebrow">Your plan, your direction</span><h3>Start with a question.</h3><p>Choose where to begin. Your answers can change as you learn.</p><div class="app-questions"><div class="app-question"><small>01 / DISCOVER</small><strong>Who am I?</strong><span>Explore your strengths, interests, and values.</span></div><div class="app-question"><small>02 / ENVISION</small><strong>Where am I going?</strong><span>Imagine a direction you want to explore.</span></div><div class="app-question"><small>03 / TAKE ACTION</small><strong>What am I doing about it?</strong><span>Choose an action and learn from it.</span></div></div></div></div></div></div>
+      <section class="section one-section wrap" id="one-journey"><span class="eyebrow">A plan that starts with you</span><h2 class="section-heading">Big questions.<br>Small steps forward.</h2><p class="section-copy">You do not need to have everything figured out. Start with what you know, try something, and make room for your plan to change.</p><div class="one-steps"><article class="one-step"><small>01 / DISCOVER</small><h3>Know what you bring</h3><p>Name the strengths, interests, and values that matter to you.</p></article><article class="one-step"><small>02 / IMAGINE</small><h3>Explore your direction</h3><p>Describe the life you want and the possibilities you are curious about.</p></article><article class="one-step"><small>03 / ACT</small><h3>Make your next move</h3><p>Choose a step, record what happens, and decide what to try next.</p></article></div></section>
+      <section class="wrap" id="one-mentor"><div class="one-mentor"><span class="eyebrow">For mentors</span><h2 class="section-heading">A little guidance<br>goes a long way.</h2><p class="section-copy">See the student's plan, listen to what matters to them, and offer perspective, feedback, or a helpful connection. The student stays in charge of the direction.</p><a href="mentorize.html">Explore the workspace &#8599;</a></div></section>
+      <section class="end-cta" id="one-start"><span class="eyebrow">Where will you begin?</span><h2>Your next step is yours.</h2><p>Start with one question and see where it takes you.</p><a class="pill" href="mentorize.html">Open the demo &#8599;</a></section>
+      <footer class="footer wrap"><a class="brand" href="#one"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><span>Student development demo. Sample information only.</span><a href="mentorize.html">Open workspace &#8599;</a></footer>
+    </article>
+    <article class="concept concept-two" id="two" role="tabpanel" aria-labelledby="tab-two" hidden>
+      <header class="site-nav wrap"><a class="brand" href="#two"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav aria-label="Concept two navigation"><a href="#two-journey">Your journey</a><a href="#two-mentor">For mentors</a></nav><a class="pill" href="mentorize.html">Open demo &#8599;</a></header>
+      <section class="two-hero"><video muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/mentorize/jets-hero.mp4" type="video/mp4"></video><div class="two-hero-content"><span class="eyebrow">A student development experience</span><h1>The Business of You</h1><p>Your future is not a finished plan. It is something you get to explore, build, and make your own.</p><div class="hero-actions"><a class="pill" href="mentorize.html">Explore the demo &#8599;</a><a class="pill light" href="#two-journey">The journey &#8595;</a></div></div></section>
+      <section class="section wrap two-intro"><div><span class="eyebrow">Start where you are</span><h2 class="section-heading">A future worth exploring.</h2></div><div><p class="section-copy">You do not need a perfect answer today. The Business of You helps you get to know yourself, consider possibilities, and choose a practical next step.</p><p class="section-copy">Your mentor is there to listen, ask questions, and help you move forward on your terms.</p></div></section>
+      <section class="section two-journey" id="two-journey"><div class="wrap"><div class="two-journey-header"><div><span class="eyebrow">Your journey</span><h2 class="section-heading">Three questions to carry with you.</h2></div></div><div class="two-path"><article><small>01</small><h3>Who am I?</h3><p>Think about your strengths, interests, values, and what you are learning.</p></article><article><small>02</small><h3>Where am I going?</h3><p>Describe a life or direction you want to explore, even if you are still deciding.</p></article><article><small>03</small><h3>What am I doing about it?</h3><p>Choose an action, notice what happens, and update your plan as you learn.</p></article></div></div></section>
+      <section class="section wrap two-mentor" id="two-mentor"><div class="two-people"><img src="assets/mentorize/students/mendel.png" alt=""><img src="assets/mentorize/people/david.png" alt=""></div><div><span class="eyebrow">For mentors</span><h2 class="section-heading">Walk alongside.<br>Do not take the wheel.</h2><p class="section-copy">Use the student's plan to understand their direction, talk through a next move, and offer the specific help they ask for.</p><a class="pill" href="mentorize.html">Explore the workspace &#8599;</a></div></section>
+      <section class="end-cta"><span class="eyebrow">Your next chapter</span><h2>Start with what you know.</h2><p>One question can open the door to a useful conversation.</p><a class="pill" href="mentorize.html">Open the demo &#8599;</a></section><footer class="footer wrap"><a class="brand" href="#two"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><span>Student development demo. Sample information only.</span><a href="mentorize.html">Open workspace &#8599;</a></footer>
+    </article>
+    <article class="concept concept-three" id="three" role="tabpanel" aria-labelledby="tab-three" hidden>
+      <header class="site-nav wrap"><a class="brand" href="#three"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav aria-label="Concept three navigation"><a href="#three-questions">The questions</a><a href="#three-mentor">The mentor's role</a></nav><a class="pill" href="mentorize.html">Open demo &#8599;</a></header>
+      <section class="three-hero wrap"><div class="three-hero-meta"><span>JETS / STUDENT DEVELOPMENT</span><span>A PLAN IN PROGRESS &nbsp; / &nbsp; 01</span></div><h1>The Business<br>of <em>You.</em></h1><div class="three-hero-copy"><p>A place to put your ideas into words, explore a direction, and turn a question about your future into a next step.</p><a class="pill" href="mentorize.html">Start exploring &#8599;</a></div></section>
+      <div class="wrap"><div class="three-note"><div><span class="eyebrow">A note to students</span><h2>You are the author of your own plan.</h2></div><div class="three-note-list"><div><small>01</small><span>Start with what matters to you.</span></div><div><small>02</small><span>Be curious about what is possible.</span></div><div><small>03</small><span>Make room to change your mind.</span></div></div></div></div>
+      <section class="section wrap" id="three-questions"><span class="eyebrow">The personal plan / Three questions</span><h2 class="section-heading">Think it through.<br>Then try something.</h2><div class="three-chapters"><article class="three-chapter"><span class="eyebrow">Chapter 01</span><h3>Who am I?</h3><p>Put words to your strengths, interests, values, and capabilities. Include what you want to learn.</p></article><article class="three-chapter"><span class="eyebrow">Chapter 02</span><h3>Where am I going?</h3><p>Picture the kind of life you want and name a goal or direction you would like to explore.</p></article><article class="three-chapter"><span class="eyebrow">Chapter 03</span><h3>What am I doing about it?</h3><p>Choose a few actions, record the evidence, and reflect on what you discover.</p></article></div></section>
+      <section class="wrap three-mentor" id="three-mentor"><div><span class="eyebrow">A note to mentors</span><h2 class="section-heading">Be a sounding board,<br>not the author.</h2></div><p class="section-copy">The student chooses the direction. Mentors can review the plan, ask thoughtful questions, and support the next step with experience, feedback, or a connection.</p></section>
+      <section class="end-cta"><span class="eyebrow">The first page is yours</span><h2>Begin anywhere.</h2><p>Bring one question and one action to your next conversation.</p><a class="pill" href="mentorize.html">Open the demo &#8599;</a></section><footer class="footer wrap"><a class="brand" href="#three"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><span>Student development demo. Sample information only.</span><a href="mentorize.html">Open workspace &#8599;</a></footer>
+    </article>
+    <article class="concept concept-four" id="four" role="tabpanel" aria-labelledby="tab-four" hidden>
+      <header class="site-nav wrap"><a class="brand" href="#four"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav aria-label="Concept four navigation"><a href="#four-tools">The plan</a><a href="#four-support">Mentor support</a></nav><a class="pill" href="mentorize.html">Open demo &#8599;</a></header>
+      <section class="four-hero wrap"><span class="eyebrow">A workspace for what comes next</span><h1>The Business of You</h1><p>Know what matters. Explore what is possible. Make a plan you can actually use.</p><div class="hero-actions"><a class="pill" href="mentorize.html">Open your demo &#8599;</a><a class="pill light" href="#four-tools">See the plan &#8595;</a></div></section>
+      <div class="wrap"><div class="four-preview"><div class="app-preview" aria-label="Illustration of the student planning workspace"><div class="app-top"><strong>My personal plan</strong><span>THE BUSINESS OF YOU</span></div><div class="app-content"><span class="eyebrow">Your plan, your direction</span><h3>Start with a question.</h3><p>Choose where to begin. Your answers can change as you learn.</p><div class="app-questions"><div class="app-question"><small>01</small><strong>Who am I?</strong><span>Strengths, interests, and values</span></div><div class="app-question"><small>02</small><strong>Where am I going?</strong><span>Vision, goals, and possibilities</span></div><div class="app-question"><small>03</small><strong>What am I doing about it?</strong><span>Actions, evidence, and support</span></div></div></div></div></div></div>
+      <section class="section wrap" id="four-tools"><span class="eyebrow">A plan you can come back to</span><h2 class="section-heading">Start small.<br>Keep building.</h2><div class="four-features"><article class="four-feature"><span class="eyebrow">For students</span><h3>Your words. Your direction.</h3><p>Write what you know, add ideas that fit, and update your answers whenever your thinking changes.</p><div class="four-list"><span>Strengths</span><span>Interests</span><span>Values</span><span>Goals</span></div></article><article class="four-feature secondary" id="four-support"><span class="eyebrow">For mentors</span><h3>Show up ready to help.</h3><p>See the student's direction, their next action, and the support they have asked for.</p></article></div><div class="four-steps"><article><span class="eyebrow">01 / Discover</span><h3>Know yourself</h3><p>Name what matters and what you bring.</p></article><article><span class="eyebrow">02 / Envision</span><h3>Find a direction</h3><p>Explore a vision or a question.</p></article><article><span class="eyebrow">03 / Act</span><h3>Try a next step</h3><p>Choose an action and reflect on it.</p></article></div></section>
+      <section class="end-cta"><span class="eyebrow">Your plan is a work in progress</span><h2>Make your next move.</h2><p>Take the first step, then keep making the plan yours.</p><a class="pill" href="mentorize.html">Open the demo &#8599;</a></section><footer class="footer wrap"><a class="brand" href="#four"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><span>Student development demo. Sample information only.</span><a href="mentorize.html">Open workspace &#8599;</a></footer>
+    </article>
+    <article class="concept concept-five" id="five" role="tabpanel" aria-labelledby="tab-five" hidden>
+      <header class="site-nav wrap"><a class="brand" href="#five"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav aria-label="Concept five navigation"><a href="#five-people">Students &amp; mentors</a><a href="#five-plan">The plan</a></nav><a class="pill" href="mentorize.html">Open demo &#8599;</a></header>
+      <section class="five-hero wrap"><span class="eyebrow">For the journey ahead</span><h1>The Business of You<span>.</span></h1><p>A place for students to find their own direction, take a next step, and invite the right support along the way.</p><div class="hero-actions"><a class="pill" href="mentorize.html">Explore the demo &#8599;</a><a class="pill light" href="#five-people">Meet the approach &#8595;</a></div></section>
+      <section class="wrap" id="five-people"><div class="five-conversation"><div class="five-voice"><small>01 / THE STUDENT</small><strong>“I want to understand what matters to me and where I could go.”</strong><p>Explore your own ideas, set a direction, and decide what you want to try.</p></div><div class="five-voice mentor"><small>02 / THE MENTOR</small><strong>“How can I help you take the next step?”</strong><p>Listen to the student's priorities and offer perspective, feedback, or a helpful connection.</p></div></div></section>
+      <section class="section wrap" id="five-plan"><span class="eyebrow">Three questions, one evolving plan</span><h2 class="section-heading">A good conversation<br>leads somewhere.</h2><p class="section-copy">The student owns the answers. The mentor helps turn ideas into a thoughtful conversation and a practical next move.</p><div class="five-track"><article><span class="eyebrow">01 / Get to know yourself</span><h3>Who am I?</h3><p>Explore your strengths, values, interests, and what you want to learn.</p></article><article><span class="eyebrow">02 / Explore your direction</span><h3>Where am I going?</h3><p>Describe your vision, goals, or a possibility you are curious about.</p></article><article><span class="eyebrow">03 / Take action</span><h3>What am I doing about it?</h3><p>Choose a step, capture what happened, and ask for the help you need.</p></article></div></section>
+      <section class="wrap"><div class="five-final"><span class="eyebrow">Better questions, clearer next steps</span><h2 class="section-heading">Your plan can grow<br>with you.</h2><p class="section-copy">Come back to your answers, reflect on what you learned, and make changes when you are ready.</p><a class="pill light" href="mentorize.html">Open the demo &#8599;</a></div></section><section class="end-cta"><span class="eyebrow">Begin with a conversation</span><h2>There is room to explore.</h2><p>Bring your questions. Take the next step in your own words.</p><a class="pill" href="mentorize.html">Open the demo &#8599;</a></section><footer class="footer wrap"><a class="brand" href="#five"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><span>Student development demo. Sample information only.</span><a href="mentorize.html">Open workspace &#8599;</a></footer>
+    </article>
+  </main>
+  <script>
+    const faq = `<section class="concept-faq"><div class="faq-layout wrap"><div><span class="eyebrow">A few useful answers</span><h2>Questions?</h2></div><div class="faq-list"><details><summary>Do I need to have a plan already?</summary><p>No. Start with what you know or a question you want to explore. Answers are optional and can change.</p></details><details><summary>What does a mentor do?</summary><p>A mentor can review the student's plan, listen, offer feedback, and help with a next step. The student remains the author of the plan.</p></details><details><summary>Can I come back and change my answers?</summary><p>Yes. In this demo, answers save in the browser on this device and can be edited later.</p></details><details><summary>Is my plan private?</summary><p>This is a browser demo, not secure or account-based storage. Use sample information and do not enter sensitive details.</p></details><details><summary>Do I need to use the AI coach?</summary><p>No. The three-question plan can be completed without the AI coach.</p></details></div></div></section>`;
+    document.querySelectorAll('.concept').forEach(panel => panel.querySelector('footer').insertAdjacentHTML('beforebegin', faq));
+    const tabs = [...document.querySelectorAll('[data-concept]')];
+    const heroVideo = document.querySelector('.two-hero video');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function showConcept(button, updateUrl = true) {
+      tabs.forEach(tab => { tab.setAttribute('aria-selected', String(tab === button)); tab.tabIndex = tab === button ? 0 : -1; });
+      document.querySelectorAll('.concept').forEach(panel => { panel.hidden = panel.id !== button.dataset.concept; });
+      if (button.dataset.concept === 'two' && !reducedMotion.matches) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
+      if (updateUrl) {
+        history.replaceState(null, '', `#${button.dataset.concept}`);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      if (updateUrl) button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    tabs.forEach((button, index) => {
+      button.addEventListener('click', () => showConcept(button));
+      button.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        showConcept(next);
+        next.focus();
+      });
+    });
+    function openFromHash() {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = target?.closest('.concept');
+      const tab = tabs.find(button => button.dataset.concept === panel?.id);
+      if (tab) {
+        showConcept(tab, false);
+        if (target !== panel) requestAnimationFrame(() => target.scrollIntoView());
+      }
+    }
+    window.addEventListener('hashchange', openFromHash);
+    reducedMotion.addEventListener('change', () => showConcept(tabs.find(button => button.getAttribute('aria-selected') === 'true'), false));
+    if (location.hash) openFromHash(); else showConcept(tabs[0], false);
+  </script>
+</body>
+</html>

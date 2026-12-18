@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Business of You | Five Landing Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#14161f; --muted:#686b78; --line:#e8e8ee; --pink:#f58bc0; --violet:#7b5cff; --blue:#3b6bff; --dark-blue:#123a8c; --paper:#fafafa; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#fff; color:var(--ink); font-family:'Manrope',sans-serif; }
+    [hidden]{display:none!important}
+    button,a { font:inherit }
+    a { color:inherit }
+    .concept-picker { position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:12px; min-height:58px; padding:8px 18px; border-bottom:1px solid #eee; background:#ffffffee; backdrop-filter:blur(12px); }
+    .picker-label { color:#888a95; font-size:11px; white-space:nowrap }
+    .picker-tabs { display:flex; gap:5px; overflow-x:auto; }
+    .picker-tabs button { flex:0 0 auto; min-height:38px; padding:8px 12px; border:1px solid transparent; border-radius:999px; background:transparent; color:#727580; font-size:12px; cursor:pointer }
+    .picker-tabs button[aria-selected="true"] { border-color:#dedfe7; background:#f5f5fa; color:#14161f; font-weight:700 }
+    .concept { overflow:hidden }
+    .wrap { width:min(1180px,calc(100% - 48px)); margin:0 auto }
+    .nav { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:20px }
+    .brand { display:flex; align-items:center; gap:9px; text-decoration:none; font-size:13px; font-weight:800 }
+    .brand img { width:52px; height:28px; object-fit:contain }
+    .nav-links { display:flex; align-items:center; gap:24px }
+    .nav-links a { color:#70727d; font-size:13px; text-decoration:none }
+    .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; text-decoration:none; font-size:13px; font-weight:800; transition:.18s ease }
+    .button:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(20,22,31,.12) }
+    .button.secondary { border-color:#dedfe7; background:#fff; color:var(--ink) }
+    .eyebrow { color:#777a86; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.12em }
+    .section { padding:118px 0 }
+    .section h2 { max-width:760px; margin:12px 0 18px; font-size:40px; line-height:1.08; letter-spacing:-.04em }
+    .section-copy { max-width:560px; color:var(--muted); font-size:16px; line-height:1.65 }
+    .video-shell { position:relative; overflow:hidden; border:1px solid #e5e5eb; border-radius:24px; background:#0f1320; box-shadow:0 18px 50px rgba(20,22,31,.10) }
+    .video-shell video { width:100%; height:100%; display:block; object-fit:cover }
+    .video-shell::after { position:absolute; inset:0; background:linear-gradient(120deg,rgba(245,139,192,.10),transparent 45%,rgba(59,107,255,.10)); content:''; pointer-events:none }
+
+    /* Concept 01 — One promise */
+    .c1 { background:#fff }
+    .c1 .nav { border-bottom:1px solid #f0f0f3 }
+    .c1-hero { min-height:560px; display:grid; align-content:center; text-align:center }
+    .c1-hero h1 { max-width:900px; margin:18px auto 16px; font-size:clamp(52px,7vw,82px); line-height:.98; letter-spacing:-.07em }
+    .c1-hero p { max-width:610px; margin:0 auto 28px; color:var(--muted); font-size:17px }
+    .c1-visual { width:min(1120px,calc(100% - 48px)); height:430px; margin:-20px auto 0 }
+    .c1-visual video { filter:saturate(.82) contrast(.96); }
+    .c1-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px }
+    .c1-card { min-height:440px; overflow:hidden; border-radius:24px; background:linear-gradient(145deg,#f6bfd7,#8f78ef); box-shadow:0 12px 36px rgba(80,70,130,.08) }
+    .c1-card:nth-child(2){background:linear-gradient(145deg,#a9d8ff,#69cbd4)}
+    .c1-card:nth-child(3){background:linear-gradient(145deg,#ffd0a9,#f58bc0)}
+    .c1-card-copy { min-height:150px; padding:28px }
+    .c1-card-copy strong { display:block; max-width:270px; font-size:23px; line-height:1.12 }
+    .c1-card-copy p { margin:10px 0 0; color:#3f4152; font-size:14px; line-height:1.55 }
+    .c1-card .video-shell { height:290px; margin:0 18px 18px; border:0; border-radius:16px }
+
+    /* Concept 02 — Story strip */
+    .c2 { background:#fbfbfd }
+    .c2-hero { max-width:1040px; display:grid; grid-template-columns:1.15fr .85fr; align-items:end; gap:60px; padding:92px 0 54px }
+    .c2-hero h1 { margin:14px 0 0; font-size:clamp(48px,6vw,72px); line-height:1.02; letter-spacing:-.06em }
+    .c2-hero p { margin:0 0 22px; color:var(--muted); line-height:1.65 }
+    .c2-reel { width:100%; height:460px }
+    .c2-reel video { filter:saturate(.9) brightness(.92); }
+    .c2-reel-note { position:absolute; z-index:2; left:24px; bottom:22px; padding:9px 12px; border-radius:999px; background:#fff; font-size:11px; font-weight:800 }
+    .c2-use { display:grid; grid-template-columns:repeat(2,1fr); gap:20px }
+    .c2-use-card { min-height:330px; display:grid; grid-template-columns:1fr 1.25fr; overflow:hidden; border-radius:22px; background:linear-gradient(135deg,#f7b6d2,#9a7cff) }
+    .c2-use-card:nth-child(2){background:linear-gradient(135deg,#9ed4ff,#72c8cd)}
+    .c2-use-card:nth-child(3){background:linear-gradient(135deg,#ffd39f,#f58bc0)}
+    .c2-use-card:nth-child(4){background:linear-gradient(135deg,#d8c5ff,#7fa7ff)}
+    .c2-use-card-copy { padding:28px }
+    .c2-use-card-copy strong { display:block; font-size:20px }
+    .c2-use-card-copy p { color:#454755; font-size:13px; line-height:1.55 }
+    .c2-use-card .video-shell { height:290px; align-self:end; margin:0 -40px -20px 0; border:0; border-radius:18px }
+
+    /* Concept 03 — Conversation */
+    .c3 { background:#fff }
+    .c3-hero { min-height:580px; display:grid; place-content:center; text-align:center }
+    .c3-hero h1 { max-width:820px; margin:16px auto 14px; font-size:clamp(48px,7vw,76px); line-height:1.02; letter-spacing:-.06em }
+    .c3-hero p { max-width:550px; margin:0 auto 26px; color:var(--muted) }
+    .c3-montage { height:390px; display:grid; grid-template-columns:1.55fr .75fr .75fr; gap:14px }
+    .c3-montage .video-shell { border-radius:18px }
+    .c3-montage .clip { min-width:0 }
+    .c3-montage .clip:nth-child(2),.c3-montage .clip:nth-child(3) { margin:42px 0 }
+    .c3-montage video { filter:saturate(.78) contrast(.94) }
+    .c3-montage .clip:nth-child(2) video { transform:scale(1.18) translateX(-7%) }
+    .c3-montage .clip:nth-child(3) video { transform:scale(1.18) translateX(-14%) }
+    .c3-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:28px }
+    .c3-step { padding-top:22px; border-top:1px solid #dddfe7 }
+    .c3-step small { color:#7b5cff; font-weight:800 }
+    .c3-step h3 { margin:24px 0 8px; font-size:21px }
+    .c3-step p { color:var(--muted); font-size:14px; line-height:1.65 }
+
+    /* Concept 04 — Rounded stages */
+    .c4 { background:#f7f7fa }
+    .c4-hero { min-height:620px; display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:60px }
+    .c4-hero h1 { margin:16px 0 16px; font-size:clamp(48px,6vw,74px); line-height:.98; letter-spacing:-.06em }
+    .c4-hero p { color:var(--muted); line-height:1.65 }
+    .c4-phone-stage { height:500px; position:relative; overflow:hidden; border-radius:28px; background:linear-gradient(135deg,#ffb4d3,#9a7cff) }
+    .c4-phone-stage .video-shell { position:absolute; inset:42px 54px -90px 54px; height:auto; border-radius:22px 22px 0 0 }
+    .c4-phone-stage video { filter:saturate(.82) brightness(.96) }
+    .c4-capability { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+    .c4-capability article { min-height:260px; padding:26px; border:1px solid #e7e7ed; border-radius:22px; background:#fff }
+    .c4-capability h3 { margin:70px 0 8px; font-size:20px }
+    .c4-capability p { color:var(--muted); font-size:14px; line-height:1.55 }
+
+    /* Concept 05 — Editorial color */
+    .c5 { background:#fff }
+    .c5-hero { min-height:540px; display:grid; align-content:center }
+    .c5-hero h1 { max-width:800px; margin:14px 0 16px; font-size:clamp(52px,7vw,78px); line-height:.98; letter-spacing:-.07em }
+    .c5-hero p { max-width:540px; color:var(--muted); line-height:1.65 }
+    .c5-reel { height:480px }
+    .c5-reel video { filter:saturate(.88) contrast(.96) }
+    .c5-split { display:grid; grid-template-columns:.75fr 1.25fr; gap:54px; align-items:center }
+    .c5-split h2 { margin:0 0 16px }
+    .c5-blue { min-height:360px; display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:30px; padding:44px; border-radius:24px; background:#123a8c; color:#fff }
+    .c5-blue p { color:#d4dcf2; line-height:1.65 }
+    .c5-blue .video-shell { height:260px; border:0; border-radius:16px }
+
+    .footer { margin-top:90px; padding:70px 0 28px; background:#10264f; color:#fff }
+    .footer-grid { display:grid; grid-template-columns:1.8fr repeat(3,1fr); gap:30px }
+    .footer a { display:block; margin:9px 0; color:#bdc6dd; font-size:12px; text-decoration:none }
+    .footer strong { font-size:13px }
+    .footer-bottom { margin-top:50px; padding-top:18px; border-top:1px solid #ffffff22; color:#8f9bb9; font-size:11px }
+
+    @media (max-width:760px) {
+      .wrap { width:calc(100% - 32px) }
+      .picker-label { display:none }
+      .nav-links { display:none }
+      .concept-picker { padding-inline:10px }
+      .section { padding:72px 0 }
+      .section h2 { font-size:34px }
+      .c1-hero { min-height:500px }
+      .c1-hero h1,.c2-hero h1,.c3-hero h1,.c4-hero h1,.c5-hero h1 { font-size:46px }
+      .c1-visual { width:calc(100% - 32px); height:260px }
+      .c1-cards,.c2-use,.c3-steps,.c4-capability,.c5-split,.c5-blue,.footer-grid { grid-template-columns:1fr }
+      .c1-card { min-height:380px }
+      .c2-hero,.c4-hero { grid-template-columns:1fr; gap:28px }
+      .c2-hero { padding-top:66px }
+      .c2-reel { height:300px }
+      .c2-use-card { grid-template-columns:1fr 1fr }
+      .c3-montage { height:300px; grid-template-columns:1fr 1fr }
+      .c3-montage .clip:nth-child(3){display:none}
+      .c3-montage .clip:nth-child(2){margin:32px 0}
+      .c4-phone-stage { height:390px }
+      .c4-phone-stage .video-shell { inset:28px 24px -70px }
+      .c5-reel { height:300px }
+      .c5-blue { padding:24px }
+      .c5-blue .video-shell { height:220px }
+      .footer-grid { gap:22px }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-picker"><span class="picker-label">Five concepts</span><div class="picker-tabs"><button type="button" data-concept="c1" aria-selected="true">01 One promise</button><button type="button" data-concept="c2" aria-selected="false">02 Story reel</button><button type="button" data-concept="c3" aria-selected="false">03 Conversation</button><button type="button" data-concept="c4" aria-selected="false">04 Rounded stages</button><button type="button" data-concept="c5" aria-selected="false">05 Editorial</button></div></div>
+  <main>
+    <article class="concept c1" id="c1">
+      <header class="nav wrap"><a class="brand" href="#c1"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav class="nav-links"><a href="#c1-use">For students</a><a href="#c1-use">For mentors</a><a href="#c1-how">How it works</a></nav><a class="button" href="live.html">Sign in</a></header>
+      <section class="c1-hero wrap"><span class="eyebrow">Student development, made personal</span><h1>Make the next step yours.</h1><p>Find a direction, build a plan, and bring the right people into the work.</p><a class="button" href="live.html">Open your workspace</a></section>
+      <div class="c1-visual video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div>
+      <section class="section wrap" id="c1-use"><span class="eyebrow">Built around real progress</span><h2>Your direction stays in view.</h2><div class="c1-cards"><article class="c1-card"><div class="c1-card-copy"><strong>Know what matters</strong><p>Turn strengths, interests, and values into a clearer starting point.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article><article class="c1-card"><div class="c1-card-copy"><strong>Explore a next step</strong><p>Move from a question to a practical action you can try.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article><article class="c1-card"><div class="c1-card-copy"><strong>Bring a mentor along</strong><p>Share the plan, ask for support, and follow through together.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article></div></section>
+      <section class="section wrap" id="c1-how"><span class="eyebrow">How it works</span><h2>A simple rhythm for moving forward.</h2><div class="c3-steps"><article class="c3-step"><small>01</small><h3>Start with you</h3><p>Choose the questions and answers that fit this moment.</p></article><article class="c3-step"><small>02</small><h3>Choose a move</h3><p>Turn one idea into a small, useful next step.</p></article><article class="c3-step"><small>03</small><h3>Learn together</h3><p>Record progress and invite feedback from a mentor.</p></article></div></section>
+    </article>
+
+    <article class="concept c2" id="c2" hidden>
+      <header class="nav wrap"><a class="brand" href="#c2"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav class="nav-links"><a href="#c2-use">The journey</a><a href="#c2-use">For mentors</a></nav><a class="button" href="live.html">Sign in</a></header>
+      <section class="c2-hero wrap"><div><span class="eyebrow">Plans that stay human</span><h1>Turn a question into forward motion.</h1></div><div><p>Connect your interests, learning, mentor conversations, and next steps in one clear workspace.</p><a class="button" href="live.html">Start exploring</a></div></section>
+      <div class="wrap c2-reel video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video><span class="c2-reel-note">A plan in motion</span></div>
+      <section class="section wrap" id="c2-use"><span class="eyebrow">Four useful directions</span><h2>Everything points to the next useful move.</h2><div class="c2-use"><article class="c2-use-card"><div class="c2-use-card-copy"><strong>Personal plan</strong><p>Keep the story open and your priorities visible.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article><article class="c2-use-card"><div class="c2-use-card-copy"><strong>Mentor check-ins</strong><p>Prepare for useful conversations and keep promises clear.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article><article class="c2-use-card"><div class="c2-use-card-copy"><strong>Learning work</strong><p>Link classroom ideas to hands-on next steps.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article><article class="c2-use-card"><div class="c2-use-card-copy"><strong>Visible progress</strong><p>Remember what changed and decide what comes next.</p></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></article></div></section>
+    </article>
+
+    <article class="concept c3" id="c3" hidden>
+      <header class="nav wrap"><a class="brand" href="#c3"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav class="nav-links"><a href="#c3-stories">Stories</a><a href="#c3-steps">How it works</a></nav><a class="button" href="live.html">Sign in</a></header>
+      <section class="c3-hero wrap"><span class="eyebrow">A shared path</span><h1>A clearer next step starts with a conversation.</h1><p>Students bring the direction. Mentors help make it practical.</p><a class="button" href="live.html">Meet the workspace</a></section>
+      <div class="c3-montage wrap" id="c3-stories"><div class="clip video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div><div class="clip video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div><div class="clip video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></div>
+      <section class="section wrap" id="c3-steps"><span class="eyebrow">How it works</span><h2>One place for three voices.</h2><div class="c3-steps"><article class="c3-step"><small>The student</small><h3>Share what matters</h3><p>Name strengths, questions, goals, and the support you want.</p></article><article class="c3-step"><small>The mentor</small><h3>Listen and guide</h3><p>Offer perspective and one useful move, without taking over.</p></article><article class="c3-step"><small>The plan</small><h3>Keep it moving</h3><p>Save the action, capture the learning, and return with context.</p></article></div></section>
+    </article>
+
+    <article class="concept c4" id="c4" hidden>
+      <header class="nav wrap"><a class="brand" href="#c4"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav class="nav-links"><a href="#c4-capability">Capabilities</a><a href="#c4-capability">For schools</a></nav><a class="button" href="live.html">Sign in</a></header>
+      <section class="c4-hero wrap"><div><span class="eyebrow">Your plan, always open</span><h1>Small steps build a bigger story.</h1><p>Keep reflection, learning, mentor support, and evidence in one place without losing the student's voice.</p><a class="button" href="live.html">Open the plan</a></div><div class="c4-phone-stage"><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></div></section>
+      <section class="section wrap" id="c4-capability"><span class="eyebrow">Useful by design</span><h2>Stay close to the work.</h2><div class="c4-capability"><article><span class="eyebrow">01</span><h3>Personal direction</h3><p>A plan that grows as interests and evidence change.</p></article><article><span class="eyebrow">02</span><h3>Mentor continuity</h3><p>Progress and conversation context without starting over.</p></article><article><span class="eyebrow">03</span><h3>Practical evidence</h3><p>Work, reflection, feedback, and next steps together.</p></article></div></section>
+    </article>
+
+    <article class="concept c5" id="c5" hidden>
+      <header class="nav wrap"><a class="brand" href="#c5"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a><nav class="nav-links"><a href="#c5-story">The journey</a><a href="#c5-story">For mentors</a></nav><a class="button" href="live.html">Sign in</a></header>
+      <section class="c5-hero wrap"><span class="eyebrow">Direction, not a label</span><h1>Give the future a next step.</h1><p>Students can explore who they are, try what interests them, and decide what to learn next with a mentor beside them.</p><a class="button" href="live.html">Explore the workspace</a></section>
+      <div class="c5-reel wrap video-shell" id="c5-story"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div>
+      <section class="section wrap c5-split"><div><span class="eyebrow">Built for follow-through</span><h2>Keep the plan connected to real life.</h2></div><div class="c5-blue"><div><h2>From conversation to action</h2><p>Capture goals and support requests, so the next meeting starts from what matters.</p><a class="button secondary" href="live.html">Try the workspace</a></div><div class="video-shell"><video muted loop autoplay playsinline><source src="assets/mentorize/student-journey.mp4" type="video/mp4"></video></div></div></section>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#c1"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><span>The Business of You</span></a></div><div><strong>Product</strong><a href="live.html">Workspace</a><a href="live.html">Student plan</a><a href="live.html">Mentor tools</a></div><div><strong>Resources</strong><a href="#c1-how">How it works</a><a href="#c1-use">Use cases</a></div><div><strong>Account</strong><a href="live.html">Sign in</a><a href="live.html">Create account</a></div></div><div class="footer-bottom">The Business of You · Student development workspace</div></div></footer>
+  <script>
+    const tabs=[...document.querySelectorAll('.picker-tabs button')];
+    const concepts=[...document.querySelectorAll('.concept')];
+    function showConcept(button){tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab===button)));concepts.forEach(concept=>{concept.hidden=concept.id!==button.dataset.concept;concept.querySelectorAll('video').forEach((video,index)=>{if(concept.hidden){video.pause();}else{video.playbackRate=[1,1.08,0.92,1.12][index%4]||1;try{video.currentTime=(index*1.7)%Math.max(video.duration||12,12)}catch{};video.play().catch(()=>{});}});});history.replaceState(null,'',`#${button.dataset.concept}`);window.scrollTo({top:0,behavior:'instant'});}
+    tabs.forEach((button,index)=>{button.addEventListener('click',()=>showConcept(button));button.addEventListener('keydown',event=>{if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;event.preventDefault();const next=tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];showConcept(next);next.focus();});});
+    function openFromHash(){const target=location.hash.slice(1);const tab=tabs.find(item=>item.dataset.concept===target);showConcept(tab||tabs[0]);}
+    window.addEventListener('hashchange',openFromHash);
+    openFromHash();
+  </script>
+</body>
+</html>
