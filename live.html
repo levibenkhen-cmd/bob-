@@ -15,11 +15,11 @@
   <script defer src="live.js"></script>
 </head>
 <body>
-  <header class="live-header"><a href="mentorize.html" class="live-brand"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><strong>The Business of You</strong></a><a href="mentorize.html">Home</a><button type="button" id="sign-out" hidden>Sign out</button></header>
+  <header class="live-header"><a href="./" class="live-brand"><img src="assets/mentorize/jets-logo.jpeg" alt="JETS"><strong>The Business of You</strong></a><a href="./">Home</a><button type="button" id="sign-out" hidden>Sign out</button></header>
   <main class="live-main">
     <p class="live-pilot-note">Account security and privacy verification is in progress. Use only an account you control and do not enter sensitive student information.</p>
     <p id="live-status" role="status" aria-live="polite">Checking account setup...</p>
-    <section id="setup" hidden><h1>Account access is not enabled.</h1><p>An administrator needs to complete and verify account setup. Do not enter sensitive student information yet.</p><a href="mentorize.html">Return home</a></section>
+    <section id="setup" hidden><h1>Account access is not enabled.</h1><p>An administrator needs to complete and verify account setup. Do not enter sensitive student information yet.</p><a href="./">Return home</a></section>
     <section id="auth" hidden><span class="live-kicker">ACCOUNT WORKSPACE</span><h1>Sign in.</h1><p>Use the email and password for an account you control. New accounts are students and require administrator approval.</p><form id="auth-form"><label>Display name <span>(new accounts)</span><input name="displayName" maxlength="120" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="live-actions"><button type="submit" name="action" value="signin">Sign in</button><button type="submit" name="action" value="signup" class="secondary">Create student account</button></div></form></section>
     <section id="waiting" hidden><h1>Account awaiting approval.</h1><p id="waiting-copy">An administrator must approve your account before you can use the workspace.</p></section>
     <div id="workspace" class="live-workspace" hidden>
