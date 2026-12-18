@@ -8,6 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 export async function buildAccountPilot({ output = join(root, 'dist-account-pilot'), env = process.env } = {}) {
   const config = publicSupabaseConfig(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_LIVE_ENABLED);
   if (env.SUPABASE_LIVE_ENABLED === 'true' && !config.enabled) throw new Error('Provide a valid Supabase URL and publishable key; secret keys are not allowed.');
+  if (env.VERCEL === '1' && env.SUPABASE_LIVE_ENABLED !== 'true') throw new Error('Set SUPABASE_LIVE_ENABLED=true and the public Supabase URL/publishable key before deploying to Vercel.');
   await mkdir(output);
   const files = ['live.html', 'live.js', 'live.css', 'business-of-you.js', 'business-of-you.css', 'mentorize.html', 'field-guide-workspace.css', 'jets-kitchen.html'];
   for (const file of files) await cp(join(root, file), join(output, file));

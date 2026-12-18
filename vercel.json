@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:account-pilot",
+  "outputDirectory": "dist-account-pilot",
+  "framework": null,
+  "cleanUrls": false,
+  "trailingSlash": false
+}
