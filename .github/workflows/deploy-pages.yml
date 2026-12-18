@@ -39,6 +39,8 @@ jobs:
       - name: Require explicit pilot configuration
         run: node -e "if (!require('./dist-account-pilot/live-config.json').enabled) { console.error('Configure the public Supabase URL, publishable key, and pilot opt-in as repository variables before deploying.'); process.exit(1); }"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-account-pilot
