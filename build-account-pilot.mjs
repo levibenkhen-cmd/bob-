@@ -17,11 +17,11 @@ export async function buildAccountPilot({ output = join(root, 'dist-account-pilo
     }
   }
   await mkdir(output);
-  const files = ['live.html', 'live.js', 'live.css', 'business-of-you.js', 'business-of-you.css', 'mentorize.html', 'field-guide-workspace.css', 'jets-kitchen.html'];
+  const files = ['live.html', 'live.js', 'live.css', 'business-of-you.js', 'business-of-you.css', 'story-reel.html', 'mentorize.html', 'field-guide-workspace.css', 'jets-kitchen.html'];
   for (const file of files) await cp(join(root, file), join(output, file));
-  await cp(join(root, 'mentorize.html'), join(output, 'index.html'));
+  await cp(join(root, 'story-reel.html'), join(output, 'index.html'));
   await mkdir(join(output, 'assets', 'mentorize'), { recursive: true });
-  for (const asset of ['jets-logo.jpeg', 'jets-hero.mp4']) await cp(join(root, 'assets', 'mentorize', asset), join(output, 'assets', 'mentorize', asset));
+  for (const asset of ['jets-logo.jpeg', 'jets-hero.mp4', 'student-journey.mp4', 'classroom.jpg']) await cp(join(root, 'assets', 'mentorize', asset), join(output, 'assets', 'mentorize', asset));
   const clientPath = join('node_modules', '@supabase', 'supabase-js', 'dist', 'umd');
   await mkdir(join(output, clientPath), { recursive: true });
   await cp(join(root, clientPath, 'supabase.js'), join(output, clientPath, 'supabase.js'));

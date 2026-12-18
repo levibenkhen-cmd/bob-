@@ -11,11 +11,13 @@ test('static account build contains only public pilot files and requires explici
     const disabled = join(directory, 'disabled');
     await buildAccountPilot({ output: disabled, env: {} });
     assert.deepEqual(JSON.parse(await readFile(join(disabled, 'live-config.json'), 'utf8')), { enabled: false });
-    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /Sign in or sign up/);
+    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /Turn a question into forward motion/);
+    assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html"/);
     assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html"/);
     assert.match(await readFile(join(disabled, 'live.html'), 'utf8'), /do not enter sensitive student information/i);
     assert.ok((await stat(join(disabled, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'))).isFile());
     assert.ok((await stat(join(disabled, 'assets', 'mentorize', 'jets-logo.jpeg'))).isFile());
+    assert.ok((await stat(join(disabled, 'assets', 'mentorize', 'student-journey.mp4'))).isFile());
     await assert.rejects(stat(join(disabled, 'assets', 'mentorize', 'students')), { code: 'ENOENT' });
     assert.ok((await stat(join(disabled, 'jets-kitchen.html'))).isFile());
     await assert.rejects(stat(join(disabled, '.env')), { code: 'ENOENT' });
