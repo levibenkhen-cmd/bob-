@@ -81,6 +81,16 @@ textarea { min-height: 90px; resize: vertical; }
 .live-message { width: fit-content; max-width: min(85%, 620px); background: #fff; }
 .live-message.mine { justify-self: end; background: #e6f0e5; }
 #admin-panel h2:not(:first-child) { margin-top: 28px; }
+.live-ai-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; }
+.live-ai-sessions { display: grid; align-content: start; gap: 6px; padding-right: 12px; border-right: 1px solid #dce6db; }
+.live-ai-sessions h3 { margin: 0 0 4px; font-size: 13px; }
+.live-ai-session { min-height: 40px; width: 100%; padding: 8px 10px; border: 1px solid transparent; background: transparent; color: #66776e; text-align: left; overflow-wrap: anywhere; }
+.live-ai-session[aria-current="true"] { border-color: #dce6db; background: #e6f0e5; color: #245c49; }
+.live-ai-chat { min-width: 0; }
+.live-ai-chat .live-messages { min-height: 220px; }
+.live-ai-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+.live-ai-tools label { display: flex; align-items: center; gap: 8px; margin: 0; }
+.live-ai-tools input { width: 16px; height: 16px; }
 .live-feature-panel { min-width: 0; padding: 20px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }
 .live-feature-list { display: grid; gap: 10px; }
 .live-feature-card { min-width: 0; display: grid; gap: 8px; padding: 16px; border: 1px solid #dce6db; border-radius: 8px; background: #fff; }

@@ -19,6 +19,7 @@ test('database policies isolate students, assigned mentors, pending users and ad
       create publication supabase_realtime;`);
     await db.exec(await readFile(new URL('./supabase/migrations/202612160001_mentorize_access.sql', import.meta.url), 'utf8'));
     await db.exec(await readFile(new URL('./supabase/migrations/202612170002_mentorize_feature_parity.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('./supabase/migrations/202612170003_mentorize_ai_join.sql', import.meta.url), 'utf8'));
     for (const id of [student, otherStudent, mentor, otherMentor, admin, pending]) {
       await db.query('insert into auth.users (id, raw_user_meta_data) values ($1, $2)', [id, JSON.stringify({ display_name: 'Fake account', role: 'admin', status: 'active' })]);
     }

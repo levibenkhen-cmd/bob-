@@ -24,6 +24,8 @@ if (window.location.protocol === 'file:') {
   let missionProgress = [];
   let checkins = [];
   let aiSessions = [];
+  let aiActiveSessionId = '';
+  let aiBusy = false;
   let featureSetupPending = false;
   const planVersions = new Map();
 
@@ -234,13 +236,37 @@ if (window.location.protocol === 'file:') {
     rows.forEach(item => { const row = node('article', ''); row.className = 'live-feature-card'; row.append(node('strong', item.topic), node('p', item.scheduled_at ? new Date(item.scheduled_at).toLocaleString() : 'Date to be agreed'), node('span', item.status)); list.append(row); });
   }
   function renderAiSessions() {
-    const list = el('ai-transcript'); list.replaceChildren();
-    const latest = aiSessions[0];
-    if (!latest) { list.append(node('p', 'No saved AI conversation yet.')); return; }
-    (Array.isArray(latest.transcript) ? latest.transcript : []).forEach(entry => {
-      const row = node('div', ''); row.className = 'live-message'; if (entry.role === 'user') row.className += ' mine'; row.append(node('small', entry.role === 'assistant' ? 'AI coach' : 'You'), node('span', entry.content || ''));
-      list.append(row);
-    });
+    const sessionList = el('ai-session-list');
+    const transcript = el('ai-transcript');
+    sessionList.replaceChildren(); transcript.replaceChildren();
+    if (!aiSessions.length) {
+      sessionList.append(node('p', 'No saved conversations.'));
+      transcript.append(node('p', 'Start a conversation with the AI coach.'));
+      aiActiveSessionId = '';
+    } else {
+      if (!aiSessions.some(item => item.id === aiActiveSessionId)) aiActiveSessionId = aiSessions[0].id;
+      aiSessions.forEach(session => {
+        const button = node('button', session.title || 'AI conversation');
+        button.type = 'button'; button.className = 'live-ai-session';
+        if (session.id === aiActiveSessionId) button.setAttribute('aria-current', 'true');
+        button.addEventListener('click', () => { aiActiveSessionId = session.id; renderAiSessions(); });
+        sessionList.append(button);
+      });
+    }
+    const active = aiSessions.find(item => item.id === aiActiveSessionId);
+    if (active) {
+      const entries = Array.isArray(active.transcript) ? active.transcript : [];
+      if (!entries.length) transcript.append(node('p', 'Send a message to begin.'));
+      entries.forEach(entry => {
+        const row = node('div', ''); row.className = 'live-message';
+        if (entry.role === 'user' && entry.speaker === profile.role) row.className += ' mine';
+        row.append(node('small', entry.role === 'assistant' ? 'AI coach' : entry.speaker === 'mentor' ? 'Mentor' : 'Student'), node('span', entry.content || ''));
+        transcript.append(row);
+      });
+    }
+    el('ai-share-label').hidden = profile.role !== 'student' || !active;
+    if (active && profile.role === 'student') el('ai-share-toggle').checked = !!active.shared_with_mentor;
+    el('ai-join-conversation').hidden = profile.role !== 'mentor' || !student || !active;
   }
   function renderAdmin() {
     el('roster').replaceChildren();
@@ -392,27 +418,54 @@ if (window.location.protocol === 'file:') {
   });
   el('ai-form').addEventListener('submit', async event => {
     event.preventDefault();
+    if (aiBusy) return;
     const input = event.currentTarget.elements.question;
     const question = input.value.trim();
     if (!question) return;
     const studentId = profile.role === 'student' ? user.id : student;
     const mentorId = profile.role === 'student' ? mentor : user.id;
+    if (!studentId) { fail(new Error('Select or sign in to an assigned student.')); return; }
+    aiBusy = true; el('ai-form').querySelector('button[type="submit"]').disabled = true;
     try {
-      status('Asking the AI coach...');
+      status('The AI coach is replying...');
       const { data: sessionData } = await client.auth.getSession();
       const accessToken = sessionData?.session?.access_token;
       if (!accessToken) throw new Error('Sign in again before using the AI coach.');
-      const response = await fetch('/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` }, body: JSON.stringify({ mode: 'chat', speaker: profile.role === 'mentor' ? 'mentor' : 'student', studentId, messages: [{ role: 'user', content: question }] }) });
+      const active = aiSessions.find(item => item.id === aiActiveSessionId);
+      const history = Array.isArray(active?.transcript) ? active.transcript : [];
+      const messages = history
+        .filter(entry => entry.role === 'user' || entry.role === 'assistant')
+        .map(entry => ({ role: entry.role === 'assistant' ? 'assistant' : 'user', content: entry.content }))
+        .concat({ role: 'user', content: question });
+      const response = await fetch('/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` }, body: JSON.stringify({ mode: 'chat', speaker: profile.role === 'mentor' ? 'mentor' : 'student', studentId, messages }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error?.message || 'The AI coach is unavailable.');
-      const transcript = [{ role: 'user', content: question }, { role: 'assistant', content: result.text }];
-      if (studentId || mentorId) {
-        await query(client.from('mentorize_ai_sessions').insert({ owner_id: user.id, student_id: studentId || null, mentor_id: mentorId || null, title: question.slice(0, 80), mode: 'chat', transcript }).select('id').single());
-        await loadFeatureData();
+      const nextTranscript = history.concat([
+        { role: 'user', speaker: profile.role, content: question },
+        { role: 'assistant', speaker: 'assistant', content: result.text }
+      ]);
+      if (active) {
+        await query(client.from('mentorize_ai_sessions').update({ transcript: nextTranscript, title: active.title === 'New chat' ? question.slice(0, 80) : active.title }).eq('id', active.id).select('id').single());
       } else {
-        renderAiSessions();
+        const inserted = await query(client.from('mentorize_ai_sessions').insert({ owner_id: user.id, student_id: studentId || null, mentor_id: mentorId || null, title: question.slice(0, 80), mode: 'chat', transcript: nextTranscript, shared_with_mentor: profile.role === 'student' && !!el('ai-share-toggle').checked }).select('id').single());
+        aiActiveSessionId = inserted.id;
       }
-      input.value = ''; status('AI reply saved to this account.');
+      input.value = ''; await loadFeatureData(); status('AI reply added to the conversation.');
+    } catch (error) { fail(error); } finally { aiBusy = false; el('ai-form').querySelector('button[type="submit"]').disabled = false; }
+  });
+  el('ai-new-session').addEventListener('click', () => { aiActiveSessionId = ''; aiSessions = []; renderAiSessions(); el('ai-form').elements.question.focus(); });
+  el('ai-share-toggle').addEventListener('change', async event => {
+    const active = aiSessions.find(item => item.id === aiActiveSessionId);
+    if (!active) return;
+    try { await query(client.from('mentorize_ai_sessions').update({ shared_with_mentor: event.target.checked }).eq('id', active.id).select('id').single()); await loadFeatureData(); status(event.target.checked ? 'Conversation shared with your assigned mentor.' : 'Conversation sharing stopped.'); } catch (error) { fail(error); }
+  });
+  el('ai-join-conversation').addEventListener('click', async () => {
+    if (!student || profile.role !== 'mentor') return;
+    const shared = aiSessions.find(item => item.student_id === student && item.shared_with_mentor);
+    if (shared) { aiActiveSessionId = shared.id; renderAiSessions(); status('Joined the shared AI conversation.'); return; }
+    try {
+      const inserted = await query(client.from('mentorize_ai_sessions').insert({ owner_id: user.id, student_id: student, mentor_id: user.id, title: 'Joint AI conversation', mode: 'chat', transcript: [], shared_with_mentor: true }).select('id').single());
+      aiActiveSessionId = inserted.id; await loadFeatureData(); status('Joined conversation.');
     } catch (error) { fail(error); }
   });
   async function checkAiStatus() {
