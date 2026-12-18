@@ -16,7 +16,7 @@ export async function buildAccountPilot({ output = join(root, 'dist-account-pilo
       config = { enabled: false };
     }
   }
-  await mkdir(output);
+  await mkdir(output, env.VERCEL === '1' ? { recursive: true } : undefined);
   const files = ['live.html', 'live.js', 'live.css', 'business-of-you.js', 'business-of-you.css', 'story-reel.html', 'field-guide-workspace.css', 'jets-kitchen.html'];
   for (const file of files) await cp(join(root, file), join(output, file));
   await cp(join(root, 'story-reel.html'), join(output, 'index.html'));

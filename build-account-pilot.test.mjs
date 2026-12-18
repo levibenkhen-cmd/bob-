@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -28,6 +28,10 @@ test('static account build contains only public pilot files and requires explici
     const enabled = join(directory, 'enabled');
     await buildAccountPilot({ output: enabled, env: { SUPABASE_URL: 'https://test.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', SUPABASE_LIVE_ENABLED: 'true', OPENAI_API_KEY: 'do-not-copy' } });
     assert.deepEqual(JSON.parse(await readFile(join(enabled, 'live-config.json'), 'utf8')), { enabled: true, url: 'https://test.supabase.co', publishableKey: 'sb_publishable_test' });
+    const vercelOutput = join(directory, 'vercel-output');
+    await mkdir(vercelOutput);
+    await buildAccountPilot({ output: vercelOutput, env: { VERCEL: '1' } });
+    assert.equal(JSON.parse(await readFile(join(vercelOutput, 'live-config.json'), 'utf8')).enabled, true);
     await assert.rejects(buildAccountPilot({ output: join(directory, 'invalid'), env: { SUPABASE_URL: 'https://test.supabase.co', SUPABASE_PUBLISHABLE_KEY: 'sb_secret_no', SUPABASE_LIVE_ENABLED: 'true' } }), /secret keys are not allowed/);
     await assert.rejects(buildAccountPilot({ output: disabled, env: {} }), { code: 'EEXIST' });
   } finally {
