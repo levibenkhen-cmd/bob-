@@ -144,3 +144,73 @@ textarea { min-height: 90px; resize: vertical; }
 	.live-people select { flex: 1; }
 }
 @media (max-width: 600px) { .live-header { flex-wrap: wrap; gap: 10px; } .live-header > a:not(.live-brand) { margin-left: auto; } .live-title { align-items: flex-start; flex-direction: column; } #workspace > section { padding: 16px; } }
+
+/* Story Reel design system for signed-in workspaces */
+:root { color-scheme: light; --site-ink: #14161f; --site-muted: #686b78; --site-line: #e8e8ee; --site-pink: #f58bc0; --site-violet: #7b5cff; --site-blue: #3b6bff; --site-paper: #fbfbfd; }
+body { background: var(--site-paper); color: var(--site-ink); font-family: 'Manrope', sans-serif; }
+button, input, select, textarea { font-family: 'Manrope', sans-serif; }
+button { border-radius: 999px; background: var(--site-ink); border-color: var(--site-ink); font-weight: 700; }
+button.secondary { border-color: #dedfe7; background: #fff; color: var(--site-ink); }
+.live-header { min-height: 78px; border-bottom-color: #efeff3; background: #ffffffed; backdrop-filter: blur(12px); }
+.live-header > a:not(.live-brand) { color: #5c5e69; font-size: 13px; font-weight: 600; }
+.live-brand { color: var(--site-ink); }
+.live-brand img { border-radius: 6px; }
+.live-main { width: min(1180px, calc(100% - 48px)); padding-top: 30px; }
+.live-main > section { max-width: 720px; }
+.live-main h1, .auth-intro h1 { font-family: 'Manrope', sans-serif; letter-spacing: -.045em; }
+.live-main h2 { color: var(--site-ink); }
+.live-main p { color: var(--site-muted); }
+.live-kicker { color: #7052e8; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+#live-status { color: #686b78; }
+#live-status[data-error="true"] { color: #a23832; }
+.live-main .live-pilot-note { border-left-color: var(--site-pink); border-radius: 0 12px 12px 0; background: #fff4f8; color: #555666; }
+input, select, textarea { border-color: var(--site-line); border-radius: 10px; color: var(--site-ink); }
+input:focus, select:focus, textarea:focus { border-color: #a694ff; outline-color: rgba(123,92,255,.25); }
+.live-workspace { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+.live-sidebar { top: 16px; padding: 18px 12px; border-color: var(--site-line); border-radius: 18px; box-shadow: 0 8px 30px rgba(20,22,31,.04); }
+.live-sidebar-heading { padding-bottom: 20px; }
+.live-sidebar-heading strong { color: var(--site-ink); font-size: 16px; }
+.live-sidebar-bottom { border-top-color: var(--site-line); }
+.live-sidebar-bottom span { color: var(--site-muted); }
+.live-nav button { border-radius: 12px; color: #686b78; }
+.live-nav button:hover, .live-nav button[aria-current="page"] { background: #f0ebff; color: #684ce0; }
+.live-title { border-bottom-color: var(--site-line); }
+.live-title h1 { color: var(--site-ink); font-size: 36px; font-weight: 800; letter-spacing: -.04em; }
+.live-title > button { border-radius: 999px; }
+.live-people { border-bottom-color: var(--site-line); }
+.live-people h2 { font-size: 14px; }
+.live-people p { color: var(--site-muted); }
+.live-welcome { padding: 34px; border: 0; border-radius: 22px; background: linear-gradient(125deg, #f8c5dd 0%, #d7ceff 58%, #b9dfff 100%); }
+.live-welcome h2 { color: #14161f; font: 800 clamp(30px, 4vw, 46px)/1.06 'Manrope', sans-serif; letter-spacing: -.045em; }
+.live-welcome p { color: #454755; }
+.live-welcome button { border-radius: 999px; }
+.live-section-heading h2 { color: var(--site-ink); font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
+.live-quick-grid { gap: 16px; }
+.live-quick-grid > button { min-height: 96px; padding: 18px; border-color: var(--site-line); border-radius: 16px; box-shadow: 0 8px 28px rgba(20,22,31,.035); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.live-quick-grid > button:hover { transform: translateY(-3px); border-color: #c9bfff; box-shadow: 0 12px 30px rgba(20,22,31,.07); }
+.live-quick-icon { border-radius: 12px; background: #f0ebff; color: #7052e8; }
+.live-quick-grid > button:nth-child(2) .live-quick-icon { background: #e8f4ff; color: #3b6bff; }
+.live-quick-grid > button:nth-child(3) .live-quick-icon { background: #fff0f6; color: #cf5c95; }
+.live-quick-grid strong { color: var(--site-ink); }
+.live-quick-grid small { color: var(--site-muted); }
+.live-dashboard-grid { gap: 18px; }
+.live-dashboard-block, .live-conversation, .live-progress, #admin-panel, .live-feature-panel { border-color: var(--site-line); border-radius: 18px; box-shadow: 0 8px 28px rgba(20,22,31,.035); }
+.live-dashboard-block .live-kicker { color: #7052e8; }
+.live-link { color: #654be0; }
+.live-empty { border-color: #dcd7f0; border-radius: 16px; background: #fff; color: var(--site-muted); }
+.live-message { border-color: var(--site-line); border-radius: 14px; }
+.live-message.mine { background: #f0ebff; }
+.live-feature-card { border-color: var(--site-line); border-radius: 16px; transition: transform .18s ease, border-color .18s ease; }
+.live-feature-card:hover { transform: translateY(-2px); border-color: #d0c7fb; }
+.live-feature-card > span { color: #7052e8; }
+.live-ai-sessions { border-color: var(--site-line); }
+.live-ai-session { border-radius: 10px; color: var(--site-muted); }
+.live-ai-session[aria-current="true"] { border-color: #ded8ff; background: #f0ebff; color: #654be0; }
+.live-ai-chat .live-messages { border-color: var(--site-line); border-radius: 16px; background: #f7f7fa; }
+.live-ai-tools label { color: var(--site-muted); }
+.live-workspace .shell[data-theme="light"] { --boy-ink: #14161f; --boy-muted: #686b78; --boy-paper: #fbfbfd; --boy-surface: #fff; --boy-border: #e8e8ee; --boy-accent: #7b5cff; --boy-accent-soft: #f0ebff; --boy-highlight: #e8f4ff; --boy-gold: #3b6bff; border-radius: 20px; }
+.live-workspace #page-business-of-you .boy-flow-card, .live-workspace #page-business-of-you .boy-guided, .live-workspace #page-business-of-you .boy-flow-summary { border-radius: 16px; }
+.live-workspace #page-business-of-you .boy-flow-card { border-color: var(--boy-border); background: #fff; }
+.live-workspace #page-business-of-you .boy-flow-card:hover { border-color: #c9bfff; transform: translateY(-2px); }
+@media (max-width: 850px) { .live-workspace { grid-template-columns: minmax(0,1fr); gap: 18px; } .live-sidebar { border-radius: 16px; } }
+@media (max-width: 600px) { .live-main { width: calc(100% - 32px); } .live-welcome { padding: 24px; } .live-quick-grid, .live-dashboard-grid { grid-template-columns: minmax(0,1fr); } .live-dashboard-block, .live-conversation, .live-progress, #admin-panel, .live-feature-panel { padding: 16px; } }
