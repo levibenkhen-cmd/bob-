@@ -214,6 +214,7 @@ async function serveStatic(pathname, response) {
     sendJson(response, 400, { error: { code: "INVALID_PATH", message: "Invalid URL path." } });
     return;
   }
+  if (decodedPath === '/mentorize.html') { response.writeHead(302, { location: './', 'cache-control': 'no-store' }); response.end(); return; }
   const relativePath = decodedPath === '/' ? 'story-reel.html' : decodedPath.slice(1);
   if (!relativePath || relativePath.split(/[\\/]/).some(part => part.startsWith("."))) {
     sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Page not found." } });
