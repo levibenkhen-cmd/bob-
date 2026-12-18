@@ -214,7 +214,7 @@ async function serveStatic(pathname, response) {
     sendJson(response, 400, { error: { code: "INVALID_PATH", message: "Invalid URL path." } });
     return;
   }
-  const relativePath = decodedPath === "/" ? "mentorize.html" : decodedPath.slice(1);
+  const relativePath = decodedPath === '/' ? 'story-reel.html' : decodedPath.slice(1);
   if (!relativePath || relativePath.split(/[\\/]/).some(part => part.startsWith("."))) {
     sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Page not found." } });
     return;
@@ -540,7 +540,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT must be a valid TCP port.");
   const server = createServer();
   server.listen(port, "127.0.0.1", () => {
-    console.log(`The Business of You is available at http://127.0.0.1:${port}/mentorize.html`);
+    console.log(`The Business of You is available at http://127.0.0.1:${port}/`);
     if (process.env.AI_PROVIDER === "ollama") console.log("AI coach uses Ollama on this computer. No OpenAI API key is needed.");
     else if (process.env.AI_PROVIDER === "cohere") console.log("AI coach uses Cohere for non-private test questions only.");
     else if (!process.env.OPENAI_API_KEY) console.warn("AI coach is not configured. Set AI_PROVIDER=ollama for local AI, or add your OpenAI API key.");
