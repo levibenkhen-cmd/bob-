@@ -100,6 +100,31 @@ textarea { min-height: 90px; resize: vertical; }
 .live-feature-form { display: grid; gap: 10px; }
 .live-feature-form label { margin: 0; }
 .live-feature-copy { min-height: 22px; }
+.live-main:has(#auth:not([hidden])) { width: min(1120px, calc(100% - 48px)); padding-top: 30px; }
+.auth-layout { width: 100%; max-width: none !important; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, .75fr); align-items: center; gap: clamp(32px, 7vw, 88px); padding: 38px 0 64px; }
+.auth-intro { min-width: 0; }
+.auth-intro h1 { max-width: 620px; margin: 16px 0; color: #14161f; font: 800 clamp(42px, 5.2vw, 68px)/1.02 'DM Sans', sans-serif; letter-spacing: -.055em; }
+.auth-intro > p { max-width: 530px; margin: 0 0 22px; color: #686b78; font-size: 16px; line-height: 1.65; }
+.auth-reel { height: 245px; overflow: hidden; border: 1px solid #e8e8ee; border-radius: 22px; background: linear-gradient(135deg, #f7b6d2, #9a7cff); }
+.auth-reel video { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(.88) brightness(.98); }
+.auth-note { padding-left: 14px; border-left: 3px solid #f58bc0; font-size: 13px !important; }
+.auth-panel { min-width: 0; padding: 30px; border: 1px solid #e8e8ee; border-radius: 22px; background: #fff; box-shadow: 0 12px 36px rgba(20,22,31,.06); }
+.auth-panel h2 { margin: 9px 0 7px; color: #14161f; font: 800 32px/1.1 'DM Sans', sans-serif; letter-spacing: -.035em; }
+.auth-panel > p { margin: 0 0 20px; color: #686b78; font-size: 14px; line-height: 1.6; }
+.auth-panel label { gap: 7px; margin: 14px 0; color: #242632; font-size: 13px; font-weight: 700; }
+.auth-panel label span { color: #81838d; font-size: 12px; }
+.auth-panel input { min-height: 48px; border-color: #e3e3ea; border-radius: 10px; background: #fff; }
+.auth-panel input:focus { border-color: #9a7cff; outline-color: rgba(123,92,255,.28); }
+.auth-panel .live-actions { align-items: stretch; margin-top: 22px; }
+.auth-panel .live-actions button { min-height: 46px; flex: 1 1 145px; border-radius: 10px; }
+.auth-panel .live-actions button.secondary { border-color: #dedfe7; background: #fff; }
+@media (max-width: 760px) {
+	.live-main:has(#auth:not([hidden])) { width: calc(100% - 32px); padding-top: 20px; }
+	.auth-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 18px 0 44px; }
+	.auth-intro h1 { max-width: 520px; font-size: 44px; }
+	.auth-reel { height: 190px; }
+	.auth-panel { padding: 22px; }
+}
 @media (max-width: 850px) {
 	.live-workspace { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 	.live-sidebar { position: static; min-height: 0; padding: 12px; }

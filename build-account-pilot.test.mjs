@@ -15,7 +15,10 @@ test('static account build contains only public pilot files and requires explici
     assert.deepEqual(JSON.parse(await readFile(join(disabled, 'live-config.json'), 'utf8')), { enabled: false });
     assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /Turn a question into forward motion/);
     assert.match(await readFile(join(disabled, 'index.html'), 'utf8'), /href="live\.html\?from=story-reel"/);
-    assert.match(await readFile(join(disabled, 'live.html'), 'utf8'), /do not enter sensitive student information/i);
+    const livePage = await readFile(join(disabled, 'live.html'), 'utf8');
+    assert.match(livePage, /class="auth-layout"/);
+    assert.match(livePage, /assets\/mentorize\/student-journey\.mp4/);
+    assert.match(livePage, /do not enter sensitive student information/i);
     assert.ok((await stat(join(disabled, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'))).isFile());
     assert.ok((await stat(join(disabled, 'assets', 'mentorize', 'jets-logo.jpeg'))).isFile());
     assert.ok((await stat(join(disabled, 'assets', 'mentorize', 'student-journey.mp4'))).isFile());
