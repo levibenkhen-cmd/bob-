@@ -3,6 +3,10 @@
   "buildCommand": "npm run build:account-pilot",
   "outputDirectory": "dist-account-pilot",
   "framework": null,
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/index" },
+    { "source": "/api/ai/chat", "destination": "/api/index" }
+  ],
   "cleanUrls": false,
   "trailingSlash": false
 }
