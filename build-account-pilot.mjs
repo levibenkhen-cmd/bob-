@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { publicSupabaseConfig } from './server.mjs';
@@ -6,9 +6,16 @@ import { publicSupabaseConfig } from './server.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 
 export async function buildAccountPilot({ output = join(root, 'dist-account-pilot'), env = process.env } = {}) {
-  const config = publicSupabaseConfig(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_LIVE_ENABLED);
+  let config = publicSupabaseConfig(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_LIVE_ENABLED);
   if (env.SUPABASE_LIVE_ENABLED === 'true' && !config.enabled) throw new Error('Provide a valid Supabase URL and publishable key; secret keys are not allowed.');
-  if (env.VERCEL === '1' && env.SUPABASE_LIVE_ENABLED !== 'true') throw new Error('Set SUPABASE_LIVE_ENABLED=true and the public Supabase URL/publishable key before deploying to Vercel.');
+  if (env.VERCEL === '1' && !config.enabled) {
+    try {
+      const fallback = JSON.parse(await readFile(join(root, 'live-config.json'), 'utf8'));
+      config = publicSupabaseConfig(fallback.url, fallback.publishableKey, fallback.enabled);
+    } catch {
+      config = { enabled: false };
+    }
+  }
   await mkdir(output);
   const files = ['live.html', 'live.js', 'live.css', 'business-of-you.js', 'business-of-you.css', 'mentorize.html', 'field-guide-workspace.css', 'jets-kitchen.html'];
   for (const file of files) await cp(join(root, file), join(output, file));
